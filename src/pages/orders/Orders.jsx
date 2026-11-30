@@ -1,5 +1,6 @@
 import Button from "../../components/common/Button";
 import { useEffect, useState } from "react";
+import { useLocation, useNavigate } from "react-router-dom";
 import {
   FiPackage,
   FiX,
@@ -43,6 +44,8 @@ const CouponTag = ({ coupon }) => {
 
 const OrdersPage = () => {
     const { hasPermission } = usePermissions();
+    const location = useLocation();
+    const navigate = useNavigate();
     const [orders, setOrders] = useState([]);
     const [drivers, setDrivers] = useState([]);
     const [loading, setLoading] = useState(true);
@@ -293,6 +296,15 @@ const OrdersPage = () => {
         setSelectedOrder(order);
         setShowModal(true);
     };
+
+    // Dashboard's Live Orders rows link here with the order to open directly,
+    // since there's no separate order-details route — this modal is it.
+    useEffect(() => {
+        if (location.state?.openOrder) {
+            openOrderDetails(location.state.openOrder);
+            navigate(location.pathname, { replace: true, state: {} });
+        }
+    }, [location.state]);
 
     const closeModal = () => {
         setShowModal(false);

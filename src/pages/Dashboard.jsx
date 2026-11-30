@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Outlet, useLocation } from "react-router-dom";
+import { Outlet, useLocation, useNavigate } from "react-router-dom";
 import Sidebar from "../components/dashboard/Sidebar";
 import Header from "../components/dashboard/Header";
 import {
@@ -75,6 +75,7 @@ const DashboardLayout = () => {
   const [showOrderModal, setShowOrderModal] = useState(false);
   const [selectedOrder, setSelectedOrder] = useState(null);
   const location = useLocation();
+  const navigate = useNavigate();
 
   const isDashboard = location.pathname === '/dashboard';
 
@@ -570,7 +571,11 @@ const DashboardLayout = () => {
               </thead>
               <tbody>
                 {activeList.map(order => (
-                  <tr key={order._id} className="border-b border-gray-100 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700/50">
+                  <tr
+                    key={order._id}
+                    onClick={() => navigate('/admin/orders', { state: { openOrder: order } })}
+                    className="border-b border-gray-100 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700/50 cursor-pointer"
+                  >
                     <td className="py-3 pr-4 font-medium text-gold-700 dark:text-gold-400">{order.orderId}</td>
                     <td className="py-3 pr-4 text-gray-700 dark:text-gray-300">
                       <div>{order.user?.name || '—'}</div>
