@@ -1088,7 +1088,7 @@ const CreateSellerModal = ({ onClose, onSuccess }) => {
                     <>
                       <div style={{
                         animation: 'spin 1s linear infinite',
-                        borderRadius: '9999px',
+                        borderRadius: '12px',
                         width: '16px',
                         height: '16px',
                         borderBottom: '2px solid #ffffff'
@@ -1616,7 +1616,7 @@ const SellerPage = () => {
         padding: '4px 12px',
         fontSize: '12px',
         fontWeight: '500',
-        borderRadius: '9999px',
+        borderRadius: '12px',
         ...style
       }}>
         {status?.charAt(0).toUpperCase() + status?.slice(1) || "N/A"}
@@ -1634,7 +1634,7 @@ const SellerPage = () => {
         padding: '4px 12px',
         fontSize: '12px',
         fontWeight: '500',
-        borderRadius: '9999px',
+        borderRadius: '12px',
         ...style
       }}>
         {isActive ? 'Active' : 'Inactive'}
@@ -1647,7 +1647,7 @@ const SellerPage = () => {
       backgroundColor: '#f3bf2e',
       color: '#111827',
       border: 'none',
-      borderRadius: '9999px',
+      borderRadius: '12px',
       padding: '10px 20px',
       cursor: 'pointer',
       display: 'flex',
@@ -1660,7 +1660,7 @@ const SellerPage = () => {
       backgroundColor: '#ffffff',
       color: '#374151',
       border: '1px solid #e5e7eb',
-      borderRadius: '9999px',
+      borderRadius: '12px',
       padding: '10px 20px',
       cursor: 'pointer',
       display: 'flex',
@@ -1679,7 +1679,7 @@ const SellerPage = () => {
         {/* Header */}
         <div style={{ display: 'flex', flexDirection: 'column', gap: '16px', marginBottom: '24px' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-            <div style={{ width: '40px', height: '40px', borderRadius: '9999px', backgroundColor: '#f3bf2e', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+            <div style={{ width: '40px', height: '40px', borderRadius: '12px', backgroundColor: '#f3bf2e', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
               <Users style={{ width: '20px', height: '20px', color: '#111827' }} />
             </div>
             <h1 style={{ fontSize: '24px', fontWeight: 'bold', color: '#111827' }}>Sellers</h1>
@@ -1689,7 +1689,7 @@ const SellerPage = () => {
               fontWeight: '600',
               backgroundColor: '#fef6dc',
               color: '#8c680c',
-              borderRadius: '9999px'
+              borderRadius: '12px'
             }}>
               {pagination.totalSellers} total
             </span>
@@ -1715,7 +1715,7 @@ const SellerPage = () => {
                     style={{
                       width: '100%',
                       padding: '10px 14px 10px 42px',
-                      borderRadius: '9999px',
+                      borderRadius: '12px',
                       border: '1px solid #e5e7eb',
                       backgroundColor: '#ffffff',
                       color: '#111827',
@@ -1733,7 +1733,7 @@ const SellerPage = () => {
                     style={{
                       width: '100%',
                       padding: '10px 14px',
-                      borderRadius: '9999px',
+                      borderRadius: '12px',
                       border: '1px solid #e5e7eb',
                       backgroundColor: '#ffffff',
                       color: '#111827',
@@ -1755,7 +1755,7 @@ const SellerPage = () => {
                     style={{
                       width: '100%',
                       padding: '10px 14px',
-                      borderRadius: '9999px',
+                      borderRadius: '12px',
                       border: '1px solid #e5e7eb',
                       backgroundColor: '#ffffff',
                       color: '#111827',
@@ -1799,7 +1799,7 @@ const SellerPage = () => {
                       fontSize: '12px',
                       backgroundColor: '#e0e7ff',
                       color: '#3730a3',
-                      borderRadius: '9999px',
+                      borderRadius: '12px',
                       border: '1px solid #c7d2fe'
                     }}>
                       Search: {filters.search}
@@ -1826,7 +1826,7 @@ const SellerPage = () => {
                       fontSize: '12px',
                       backgroundColor: '#f0f9ff',
                       color: '#0369a1',
-                      borderRadius: '9999px',
+                      borderRadius: '12px',
                       border: '1px solid #bae6fd'
                     }}>
                       Status: {filters.approvalStatus}
@@ -1853,7 +1853,7 @@ const SellerPage = () => {
                       fontSize: '12px',
                       backgroundColor: '#f0fdf4',
                       color: '#166534',
-                      borderRadius: '9999px',
+                      borderRadius: '12px',
                       border: '1px solid #bbf7d0'
                     }}>
                       Active: {filters.isActive === 'true' ? 'Yes' : 'No'}
@@ -1881,7 +1881,7 @@ const SellerPage = () => {
                         backgroundColor: 'transparent',
                         color: '#6b7280',
                         border: '1px solid #d1d5db',
-                        borderRadius: '9999px',
+                        borderRadius: '12px',
                         cursor: 'pointer'
                       }}
                     >
@@ -1992,7 +1992,7 @@ const SellerPage = () => {
                       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px' }}>
                         <div style={{
                           animation: 'spin 1s linear infinite',
-                          borderRadius: '9999px',
+                          borderRadius: '12px',
                           width: '24px',
                           height: '24px',
                           borderBottom: '2px solid #2563eb'
@@ -2172,7 +2172,7 @@ const SellerPage = () => {
                       padding: '8px 12px',
                       fontSize: '14px',
                       fontWeight: '600',
-                      borderRadius: '9999px',
+                      borderRadius: '12px',
                       border: '1px solid #e5e7eb',
                       backgroundColor: pagination.currentPage === pageNum ? '#f3bf2e' : '#ffffff',
                       color: pagination.currentPage === pageNum ? '#111827' : '#374151',

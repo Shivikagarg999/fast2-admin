@@ -213,7 +213,7 @@ const PopupManagement = () => {
   ];
 
   return (
-    <div className="p-6 bg-gold-50 min-h-screen">
+    <div className="p-4 sm:p-6 lg:p-7 bg-[var(--page)] text-slate-900 dark:text-slate-100 min-h-screen">
       <PageHeader
         title="Popup Management"
         subtitle="Manage popups (image, heading, sub heading and button) shown to users during a scheduled time window"
@@ -403,7 +403,7 @@ const PopupManagement = () => {
       )}
 
       {/* List */}
-      <div className="bg-white rounded-2xl shadow-sm shadow-black/5 border border-gray-100 overflow-hidden">
+      <div className="glass rounded-2xl overflow-hidden">
         {/* Table header with filter tabs */}
         <div className="px-6 py-4 border-b border-gray-100 flex items-center justify-between gap-4 flex-wrap">
           <h3 className="text-base font-semibold text-gray-900">

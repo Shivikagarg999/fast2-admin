@@ -320,7 +320,7 @@ const BannersPage = () => {
   };
 
   const BannerCard = ({ banner }) => (
-    <div className="bg-white rounded-2xl shadow-sm shadow-black/5 border border-gray-100 overflow-hidden">
+    <div className="glass rounded-2xl overflow-hidden">
       <div className={`h-32 ${banner.gradient} relative`}>
         <img
           src={banner.image}
@@ -388,7 +388,7 @@ const BannersPage = () => {
 
   if (loading) {
     return (
-      <div className="bg-gold-50 min-h-screen p-6">
+      <div className="bg-[var(--page)] text-slate-900 dark:text-slate-100 min-h-screen p-4 sm:p-6 lg:p-7">
         <div className="max-w-7xl mx-auto">
           <div className="flex items-center justify-between mb-6">
             <div className="h-8 bg-gray-200 dark:bg-gray-700 rounded w-64 animate-pulse"></div>
@@ -413,7 +413,7 @@ const BannersPage = () => {
   }
 
   return (
-    <div className="bg-gold-50 min-h-screen p-6">
+    <div className="bg-[var(--page)] text-slate-900 dark:text-slate-100 min-h-screen p-4 sm:p-6 lg:p-7">
       <div className="max-w-7xl mx-auto">
         <PageHeader
           title="Banner Management"
@@ -436,7 +436,7 @@ const BannersPage = () => {
 
         {/* Banners Grid */}
         {banners.length === 0 ? (
-          <div className="bg-white rounded-2xl shadow-sm shadow-black/5 border border-gray-100 p-12 text-center">
+          <div className="glass rounded-2xl p-12 text-center">
             <FiImage className="w-16 h-16 text-gray-400 mx-auto mb-4" />
             <h3 className="text-lg font-medium text-gray-900 dark:text-white mb-2">No banners yet</h3>
             <p className="text-gray-500 dark:text-gray-400 mb-6">

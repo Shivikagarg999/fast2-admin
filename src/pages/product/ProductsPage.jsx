@@ -904,7 +904,7 @@ const ProductsPage = () => {
             padding: "4px 8px",
             fontSize: "12px",
             fontWeight: "500",
-            borderRadius: "9999px",
+            borderRadius: "12px",
             backgroundColor: "#fee2e2",
             color: "#dc2626",
           }}
@@ -919,7 +919,7 @@ const ProductsPage = () => {
             padding: "4px 8px",
             fontSize: "12px",
             fontWeight: "500",
-            borderRadius: "9999px",
+            borderRadius: "12px",
             backgroundColor: "#fef3c7",
             color: "#d97706",
           }}
@@ -933,7 +933,7 @@ const ProductsPage = () => {
           padding: "4px 8px",
           fontSize: "12px",
           fontWeight: "500",
-          borderRadius: "9999px",
+          borderRadius: "12px",
           backgroundColor: "#dcfce7",
           color: "#16a34a",
         }}
@@ -1300,7 +1300,7 @@ const ProductsPage = () => {
                       fontSize: "12px",
                       backgroundColor: "#e5e7eb",
                       color: "#374151",
-                      borderRadius: "9999px",
+                      borderRadius: "12px",
                     }}
                     className="dark:bg-gray-700 dark:text-gray-300"
                   >
@@ -3955,7 +3955,7 @@ const ProductsPage = () => {
                                   right: "-8px",
                                   backgroundColor: "#ef4444",
                                   color: "#ffffff",
-                                  borderRadius: "9999px",
+                                  borderRadius: "12px",
                                   padding: "4px",
                                   boxShadow: "0 1px 3px rgba(0,0,0,0.3)",
                                   display: "flex",
@@ -3975,7 +3975,7 @@ const ProductsPage = () => {
                                   left: "4px",
                                   backgroundColor: primaryImageId === img._id ? "#16a34a" : "#ffffff",
                                   color: primaryImageId === img._id ? "#ffffff" : "#6b7280",
-                                  borderRadius: "9999px",
+                                  borderRadius: "12px",
                                   padding: "4px",
                                   boxShadow: "0 1px 3px rgba(0,0,0,0.3)",
                                   display: "flex",
@@ -4029,7 +4029,7 @@ const ProductsPage = () => {
                                 right: "-8px",
                                 backgroundColor: "#ef4444",
                                 color: "#ffffff",
-                                borderRadius: "9999px",
+                                borderRadius: "12px",
                                 padding: "4px",
                                 boxShadow: "0 1px 3px rgba(0,0,0,0.3)",
                                 display: "flex",
@@ -4574,7 +4574,7 @@ const ProductsPage = () => {
                         <div
                           style={{
                             animation: "spin 1s linear infinite",
-                            borderRadius: "9999px",
+                            borderRadius: "12px",
                             width: "16px",
                             height: "16px",
                             borderBottom: "2px solid #ffffff",
@@ -6231,7 +6231,7 @@ const ProductsPage = () => {
                         <div
                           style={{
                             animation: "spin 1s linear infinite",
-                            borderRadius: "9999px",
+                            borderRadius: "12px",
                             width: "24px",
                             height: "24px",
                             borderBottom: "2px solid #b3860f",
@@ -6367,7 +6367,7 @@ const ProductsPage = () => {
                                       padding: "4px 8px",
                                       fontSize: "12px",
                                       fontWeight: "500",
-                                      borderRadius: "9999px",
+                                      borderRadius: "12px",
                                       backgroundColor:
                                         order.status === "delivered"
                                           ? "#dcfce7"

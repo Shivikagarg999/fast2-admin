@@ -102,10 +102,10 @@ const LiveMapPage = () => {
   }, [users]);
 
   return (
-    <div className="p-6 min-h-screen bg-gold-50">
+    <div className="p-4 sm:p-6 lg:p-7 min-h-screen bg-[var(--page)] text-slate-900 dark:text-slate-100">
       <div className="flex items-center justify-between mb-4 flex-wrap gap-3">
         <div>
-          <h1 className="text-2xl font-bold text-gray-900 flex items-center gap-2">
+          <h1 className="font-display text-2xl font-bold tracking-tight text-slate-900 flex items-center gap-2">
             <FiMapPin /> Live Users
           </h1>
           <p className="text-gray-500 mt-1 text-sm">
@@ -137,7 +137,7 @@ const LiveMapPage = () => {
         <div className="mb-4 p-3 rounded-lg text-sm bg-red-50 text-red-800 border border-red-200">{error}</div>
       )}
 
-      <div className="bg-white rounded-2xl shadow-sm shadow-black/5 border border-gray-100 overflow-hidden">
+      <div className="glass rounded-2xl overflow-hidden">
         <div ref={mapContainer} style={{ width: "100%", height: "600px" }} />
       </div>
 

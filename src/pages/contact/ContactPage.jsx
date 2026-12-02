@@ -300,7 +300,7 @@ export default function ContactPage() {
   };
 
   return (
-    <div className="bg-gold-50 min-h-screen" style={{ padding: "24px", maxWidth: "1400px", margin: "0 auto" }}>
+    <div className="bg-[var(--page)] text-slate-900 dark:text-slate-100 min-h-screen" style={{ padding: "24px", maxWidth: "1400px", margin: "0 auto" }}>
       {/* Header */}
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: "24px", flexWrap: "wrap", gap: "12px" }}>
         <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>

@@ -393,14 +393,14 @@ const HomeSectionsPage = () => {
       {loading ? (
         <p className="text-sm text-gray-400 py-12 text-center">Loading...</p>
       ) : sections.length === 0 ? (
-        <div className="bg-white rounded-2xl shadow-sm shadow-black/5 border border-gray-100 p-12 text-center">
+        <div className="glass rounded-2xl p-12 text-center">
           <FiLayers className="w-10 h-10 text-gray-300 mx-auto mb-3" />
           <p className="text-gray-500 text-sm">No sections yet. Create one to start curating the home page.</p>
         </div>
       ) : (
         <div className="space-y-3">
           {sections.map((section, index) => (
-            <div key={section._id} className="bg-white rounded-2xl shadow-sm shadow-black/5 border border-gray-100 p-4 flex items-center gap-4">
+            <div key={section._id} className="glass rounded-2xl p-4 flex items-center gap-4">
               <div className="flex flex-col gap-1">
                 <button disabled={index === 0} onClick={() => move(index, -1)} className="p-1 rounded-lg border border-gray-200 disabled:opacity-30 hover:bg-gray-50">
                   <FiArrowUp className="w-3.5 h-3.5" />

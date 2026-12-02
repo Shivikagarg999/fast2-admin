@@ -845,7 +845,7 @@ const CouponsPage = () => {
       backgroundColor: '#f3bf2e',
       color: '#111827',
       border: 'none',
-      borderRadius: '9999px',
+      borderRadius: '12px',
       padding: '10px 20px',
       cursor: 'pointer',
       display: 'flex',
@@ -858,7 +858,7 @@ const CouponsPage = () => {
       backgroundColor: '#ffffff',
       color: '#374151',
       border: '1px solid #e5e7eb',
-      borderRadius: '9999px',
+      borderRadius: '12px',
       padding: '10px 20px',
       cursor: 'pointer',
       display: 'flex',
@@ -870,7 +870,7 @@ const CouponsPage = () => {
   };
 
   return (
-    <div className="bg-gold-50 min-h-screen w-full p-6">
+    <div className="bg-[var(--page)] text-slate-900 dark:text-slate-100 min-h-screen w-full p-4 sm:p-6 lg:p-7">
       {/* Add CSS animation for spinner */}
       <style>
         {`
@@ -886,7 +886,7 @@ const CouponsPage = () => {
         <div className="flex flex-col gap-4 mb-6">
           <div className="flex items-center gap-2">
             <FiTag className="w-6 h-6 text-gold-600" />
-            <h1 className="text-2xl font-bold text-gray-900">Coupons</h1>
+            <h1 className="font-display text-2xl font-bold tracking-tight text-slate-900">Coupons</h1>
             <span className="px-3 py-1 text-xs font-semibold bg-white border border-gray-100 text-gray-600 rounded-full">
               {filteredCoupons.length} coupons
             </span>
@@ -956,7 +956,7 @@ const CouponsPage = () => {
         </div>
 
         {/* Coupons Table */}
-        <div className="bg-white rounded-2xl shadow-sm shadow-black/5 border border-gray-100 overflow-hidden">
+        <div className="glass rounded-2xl overflow-hidden">
           <div style={{ overflowX: 'auto' }}>
             <table style={{ width: '100%', borderCollapse: 'collapse' }}>
               <thead style={{ backgroundColor: '#fffcf2' }}>
@@ -1143,7 +1143,7 @@ const CouponsPage = () => {
                             padding: '4px 12px',
                             fontSize: '12px',
                             fontWeight: '500',
-                            borderRadius: '9999px',
+                            borderRadius: '12px',
                             backgroundColor: status.backgroundColor,
                             color: status.color
                           }}>
@@ -1289,7 +1289,7 @@ const CouponsPage = () => {
                 </h2>
                 <button
                   onClick={closeAddCouponModal}
-                  style={{ color: '#6b7280', padding: '6px', borderRadius: '9999px', border: 'none', backgroundColor: '#f9fafb', cursor: 'pointer' }}
+                  style={{ color: '#6b7280', padding: '6px', borderRadius: '12px', border: 'none', backgroundColor: '#f9fafb', cursor: 'pointer' }}
                 >
                   <FiX style={{ width: '20px', height: '20px' }} />
                 </button>
@@ -1698,7 +1698,7 @@ const CouponsPage = () => {
                 </h2>
                 <button
                   onClick={closeEditCouponModal}
-                  style={{ color: '#6b7280', padding: '6px', borderRadius: '9999px', border: 'none', backgroundColor: '#f9fafb', cursor: 'pointer' }}
+                  style={{ color: '#6b7280', padding: '6px', borderRadius: '12px', border: 'none', backgroundColor: '#f9fafb', cursor: 'pointer' }}
                 >
                   <FiX style={{ width: '20px', height: '20px' }} />
                 </button>

@@ -255,7 +255,7 @@ const AppVersionSettings = () => {
   };
 
   return (
-    <div className="p-6 max-w-2xl bg-gold-50 min-h-screen">
+    <div className="p-4 sm:p-6 lg:p-7 max-w-3xl bg-[var(--page)] text-slate-900 dark:text-slate-100 min-h-screen">
       <PageHeader
         title={
           <span className="flex items-center gap-2">

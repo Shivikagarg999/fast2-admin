@@ -324,7 +324,7 @@ export default function ScratchCardsPage() {
       </div>
 
       {/* Filters */}
-      <div className="bg-white rounded-2xl shadow-sm shadow-black/5 border border-gray-100" style={{
+      <div className="glass rounded-2xl" style={{
         padding: "14px 20px", marginBottom: "20px",
         display: "flex", gap: "10px", flexWrap: "wrap", alignItems: "center",
       }}>
@@ -332,7 +332,7 @@ export default function ScratchCardsPage() {
           <FiSearch style={{ position: "absolute", left: "9px", top: "50%", transform: "translateY(-50%)", color: "#9ca3af", width: "14px", height: "14px" }} />
           <input type="text" placeholder="Search coupon code or description..."
             value={search} onChange={e => setSearch(e.target.value)}
-            style={{ ...inputStyle, paddingLeft: "30px", borderRadius: "9999px" }} />
+            style={{ ...inputStyle, paddingLeft: "30px", borderRadius: "12px" }} />
         </div>
         {[
           { val: "all", label: "All" },
@@ -341,7 +341,7 @@ export default function ScratchCardsPage() {
           { val: "expired", label: "Expired" },
         ].map(({ val, label }) => (
           <button key={val} onClick={() => setFilterStatus(val)} style={{
-            padding: "7px 14px", borderRadius: "9999px", fontSize: "13px", fontWeight: "600", cursor: "pointer", border: "none",
+            padding: "7px 14px", borderRadius: "12px", fontSize: "13px", fontWeight: "600", cursor: "pointer", border: "none",
             backgroundColor: filterStatus === val ? "#f3bf2e" : "#f3f4f6",
             color: filterStatus === val ? "#111827" : "#374151",
           }}>
@@ -354,7 +354,7 @@ export default function ScratchCardsPage() {
       </div>
 
       {/* Table */}
-      <div className="bg-white rounded-2xl shadow-sm shadow-black/5 border border-gray-100" style={{ overflow: "hidden" }}>
+      <div className="glass rounded-2xl" style={{ overflow: "hidden" }}>
         <div style={{ overflowX: "auto" }}>
           <table style={{ width: "100%", borderCollapse: "collapse", fontSize: "13px" }}>
             <thead>
@@ -477,7 +477,7 @@ export default function ScratchCardsPage() {
                   {modal === "edit" ? "Edit Coupon" : "New Scratch Card Coupon"}
                 </h2>
               </div>
-              <button onClick={closeModal} style={{ padding: "6px", borderRadius: "9999px", border: "none", background: "#f9fafb", color: "#6b7280", cursor: "pointer" }}>
+              <button onClick={closeModal} style={{ padding: "6px", borderRadius: "12px", border: "none", background: "#f9fafb", color: "#6b7280", cursor: "pointer" }}>
                 <FiX style={{ width: "18px", height: "18px" }} />
               </button>
             </div>
@@ -607,11 +607,11 @@ export default function ScratchCardsPage() {
               {/* Actions */}
               <div style={{ display: "flex", gap: "10px", marginTop: "20px" }}>
                 <button onClick={handleSave} disabled={formSaving}
-                  style={{ flex: 1, padding: "10px", border: "none", borderRadius: "9999px", backgroundColor: formSaving ? "#fadc7e" : "#f3bf2e", color: "#111827", fontWeight: "700", fontSize: "14px", cursor: formSaving ? "not-allowed" : "pointer" }}>
+                  style={{ flex: 1, padding: "10px", border: "none", borderRadius: "12px", backgroundColor: formSaving ? "#fadc7e" : "#f3bf2e", color: "#111827", fontWeight: "700", fontSize: "14px", cursor: formSaving ? "not-allowed" : "pointer" }}>
                   {formSaving ? "Saving..." : modal === "edit" ? "Save Changes" : "Create Coupon"}
                 </button>
                 <button onClick={closeModal}
-                  style={{ padding: "10px 16px", border: "none", borderRadius: "9999px", backgroundColor: "#f3f4f6", color: "#374151", fontSize: "14px", fontWeight: "600", cursor: "pointer" }}>
+                  style={{ padding: "10px 16px", border: "none", borderRadius: "12px", backgroundColor: "#f3f4f6", color: "#374151", fontSize: "14px", fontWeight: "600", cursor: "pointer" }}>
                   Cancel
                 </button>
               </div>

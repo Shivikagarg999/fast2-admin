@@ -130,10 +130,10 @@ const CreatePromotorPage = () => {
   };
 
   return (
-    <div className="bg-gold-50 min-h-screen py-8">
+    <div className="bg-[var(--page)] text-slate-900 dark:text-slate-100 min-h-screen py-5 sm:py-8">
       <div className="max-w-4xl mx-auto px-4">
         <Card className="sm:!p-8">
-          <h1 className="text-2xl font-bold text-gray-900 mb-1 flex items-center gap-2">
+          <h1 className="font-display text-2xl font-bold tracking-tight text-slate-900 mb-1 flex items-center gap-2">
             <FiUser className="text-gold-600" /> Create New Promotor
           </h1>
           <p className="text-sm text-gray-500 mb-6">Add a new promotor and their commission, bank, and KYC details.</p>

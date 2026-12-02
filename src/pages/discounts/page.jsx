@@ -286,8 +286,8 @@ const DiscountPage = () => {
   const currentDiscounts = filteredDiscounts.slice(indexOfFirstDiscount, indexOfLastDiscount);
 
   return (
-    <div className="bg-gold-50 w-full min-h-screen">
-      <div className="max-w-7xl mx-auto p-6">
+    <div className="bg-[var(--page)] text-slate-900 dark:text-slate-100 w-full min-h-screen">
+      <div className="max-w-7xl mx-auto p-4 sm:p-6 lg:p-7">
         <PageHeader
           title="Discount Management"
           subtitle="Run category-wide or product-specific discounts"
@@ -316,7 +316,7 @@ const DiscountPage = () => {
         </div>
 
         {/* Quick Actions */}
-        <div className="bg-white rounded-2xl shadow-sm shadow-black/5 border border-gray-100 p-6 mb-6">
+        <div className="glass rounded-2xl p-6 mb-6">
           <h2 className="text-lg font-semibold text-gray-900 mb-4">Quick Actions</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
             <button onClick={openCreateDiscountModal} className="p-4 rounded-2xl border border-gray-100 hover:border-gold-300 hover:bg-gold-50 transition-colors text-center">

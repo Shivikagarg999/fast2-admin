@@ -263,14 +263,14 @@ const DriverList = () => {
   const currentDrivers = filteredDrivers.slice(indexOfFirstDriver, indexOfLastDriver);
 
   return (
-    <div className="bg-gold-50 dark:bg-gray-900 w-full min-h-screen">
-      <div className="max-w-7xl mx-auto p-6">
+    <div className="bg-[var(--page)] text-slate-900 dark:text-slate-100 w-full min-h-screen">
+      <div className="max-w-7xl mx-auto p-4 sm:p-6 lg:p-7">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-6">
           <div className="flex items-center mb-4 sm:mb-0 gap-3">
             <div className="w-10 h-10 rounded-full bg-gold-400 flex items-center justify-center flex-shrink-0">
               <FiUser className="w-5 h-5 text-gray-900" />
             </div>
-            <h1 className="text-2xl font-bold text-gray-900 dark:text-white">Drivers</h1>
+            <h1 className="font-display text-2xl font-bold tracking-tight text-slate-900 dark:text-white">Drivers</h1>
             <span className="px-3 py-1 text-xs font-semibold bg-gold-100 text-gold-800 rounded-full">
               {filteredDrivers.length} total
             </span>
@@ -591,7 +591,7 @@ const DriverList = () => {
                     />
                     <div className="flex-1 min-w-0">
                       <div className="flex flex-wrap items-center gap-3 mb-2">
-                        <h3 className="text-2xl font-bold text-gray-900 dark:text-white">
+                        <h3 className="font-display text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
                           {selectedDriver.personalInfo?.name || 'N/A'}
                         </h3>
                         {getStatusBadge(selectedDriver.workInfo?.status)}

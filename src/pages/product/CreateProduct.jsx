@@ -476,10 +476,10 @@ const ProductCreate = () => {
   };
 
   return (
-    <div className="bg-gold-50 dark:bg-gray-900 min-h-screen py-8">
+    <div className="bg-[var(--page)] text-slate-900 dark:text-slate-100 min-h-screen py-5 sm:py-8">
       <div className="max-w-6xl mx-auto px-4">
         <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-sm shadow-black/5 border border-gray-100 dark:border-gray-700 p-6">
-          <h1 className="text-2xl font-bold text-gray-900 dark:text-white mb-6 flex items-center">
+          <h1 className="font-display text-2xl font-bold tracking-tight text-slate-900 dark:text-white mb-6 flex items-center">
             <FiPackage className="mr-2 text-gold-600" /> Create New Product
           </h1>
 

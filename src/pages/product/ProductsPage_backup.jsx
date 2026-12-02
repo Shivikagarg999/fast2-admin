@@ -715,7 +715,7 @@ const ProductsPage = () => {
             padding: "4px 8px",
             fontSize: "12px",
             fontWeight: "500",
-            borderRadius: "9999px",
+            borderRadius: "12px",
             backgroundColor: "#fee2e2",
             color: "#dc2626",
           }}
@@ -730,7 +730,7 @@ const ProductsPage = () => {
             padding: "4px 8px",
             fontSize: "12px",
             fontWeight: "500",
-            borderRadius: "9999px",
+            borderRadius: "12px",
             backgroundColor: "#fef3c7",
             color: "#d97706",
           }}
@@ -744,7 +744,7 @@ const ProductsPage = () => {
           padding: "4px 8px",
           fontSize: "12px",
           fontWeight: "500",
-          borderRadius: "9999px",
+          borderRadius: "12px",
           backgroundColor: "#dcfce7",
           color: "#16a34a",
         }}
@@ -1056,7 +1056,7 @@ const ProductsPage = () => {
                       fontSize: "12px",
                       backgroundColor: "#e5e7eb",
                       color: "#374151",
-                      borderRadius: "9999px",
+                      borderRadius: "12px",
                     }}
                     className="dark:bg-gray-700 dark:text-gray-300"
                   >
@@ -4045,7 +4045,7 @@ const ProductsPage = () => {
                         <div
                           style={{
                             animation: "spin 1s linear infinite",
-                            borderRadius: "9999px",
+                            borderRadius: "12px",
                             width: "16px",
                             height: "16px",
                             borderBottom: "2px solid #ffffff",
@@ -5496,7 +5496,7 @@ const ProductsPage = () => {
                         <div
                           style={{
                             animation: "spin 1s linear infinite",
-                            borderRadius: "9999px",
+                            borderRadius: "12px",
                             width: "24px",
                             height: "24px",
                             borderBottom: "2px solid #2563eb",
@@ -5631,7 +5631,7 @@ const ProductsPage = () => {
                                       padding: "4px 8px",
                                       fontSize: "12px",
                                       fontWeight: "500",
-                                      borderRadius: "9999px",
+                                      borderRadius: "12px",
                                       backgroundColor:
                                         order.status === "delivered"
                                           ? "#dcfce7"

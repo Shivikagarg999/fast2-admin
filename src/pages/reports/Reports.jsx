@@ -272,12 +272,12 @@ const ReportsPage = () => {
   };
 
   return (
-    <div className="bg-gold-50 dark:bg-gray-900 w-full min-h-screen">
-      <div className="max-w-7xl mx-auto p-6">
+    <div className="bg-[var(--page)] text-slate-900 dark:text-slate-100 w-full min-h-screen">
+      <div className="max-w-7xl mx-auto p-4 sm:p-6 lg:p-7">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-6">
           <div className="flex items-center mb-4 sm:mb-0">
             <FiBarChart2 className="w-6 h-6 text-gold-700 mr-2" />
-            <h1 className="text-2xl font-bold text-gray-900 dark:text-white">Reports</h1>
+            <h1 className="font-display text-2xl font-bold tracking-tight text-slate-900 dark:text-white">Reports</h1>
           </div>
           <div className="flex gap-3">
             <button
@@ -498,7 +498,7 @@ const ReportsPage = () => {
                   <div className="flex items-center justify-between">
                     <div>
                       <p className="text-sm text-gray-500 dark:text-gray-400">Total Orders</p>
-                      <p className="text-2xl font-bold text-gray-900 dark:text-white">{summary.totalOrders || 0}</p>
+                      <p className="font-display text-2xl font-bold tracking-tight text-slate-900 dark:text-white">{summary.totalOrders || 0}</p>
                     </div>
                     <FiPackage className="w-8 h-8 text-gold-600 opacity-50" />
                   </div>
@@ -539,7 +539,7 @@ const ReportsPage = () => {
                   <div className="flex items-center justify-between">
                     <div>
                       <p className="text-sm text-gray-500 dark:text-gray-400">Total Sellers</p>
-                      <p className="text-2xl font-bold text-gray-900 dark:text-white">{summary.totalSellers || 0}</p>
+                      <p className="font-display text-2xl font-bold tracking-tight text-slate-900 dark:text-white">{summary.totalSellers || 0}</p>
                     </div>
                     <FiUsers className="w-8 h-8 text-gold-600 opacity-50" />
                   </div>
@@ -580,7 +580,7 @@ const ReportsPage = () => {
                   <div className="flex items-center justify-between">
                     <div>
                       <p className="text-sm text-gray-500 dark:text-gray-400">Total Promotors</p>
-                      <p className="text-2xl font-bold text-gray-900 dark:text-white">{summary.totalPromotors || 0}</p>
+                      <p className="font-display text-2xl font-bold tracking-tight text-slate-900 dark:text-white">{summary.totalPromotors || 0}</p>
                     </div>
                     <FiUsers className="w-8 h-8 text-gold-600 opacity-50" />
                   </div>
@@ -621,7 +621,7 @@ const ReportsPage = () => {
                   <div className="flex items-center justify-between">
                     <div>
                       <p className="text-sm text-gray-500 dark:text-gray-400">Total Products</p>
-                      <p className="text-2xl font-bold text-gray-900 dark:text-white">{summary.totalProducts || 0}</p>
+                      <p className="font-display text-2xl font-bold tracking-tight text-slate-900 dark:text-white">{summary.totalProducts || 0}</p>
                     </div>
                     <FiPackage className="w-8 h-8 text-gold-600 opacity-50" />
                   </div>

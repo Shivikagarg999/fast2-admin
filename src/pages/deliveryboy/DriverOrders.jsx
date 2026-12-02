@@ -94,8 +94,8 @@ const DriverOrders = () => {
   const currentOrders = filteredOrders.slice(indexOfFirstOrder, indexOfLastOrder);
 
   return (
-    <div className="bg-gray-100 dark:bg-gray-900 w-full min-h-screen">
-      <div className="max-w-7xl mx-auto p-6">
+    <div className="bg-[var(--page)] text-slate-900 dark:text-slate-100 w-full min-h-screen">
+      <div className="max-w-7xl mx-auto p-4 sm:p-6 lg:p-7">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-6">
           <div className="flex items-center mb-4 sm:mb-0">
             <button
@@ -105,7 +105,7 @@ const DriverOrders = () => {
               <FiArrowLeft className="w-5 h-5" />
             </button>
             <div>
-              <h1 className="text-2xl font-bold text-gray-900 dark:text-white flex items-center">
+              <h1 className="font-display text-2xl font-bold tracking-tight text-slate-900 dark:text-white flex items-center">
                 <FiUser className="mr-2" /> {driver?.personalInfo?.name || 'Driver'}'s Orders
               </h1>
               <p className="text-gray-600 dark:text-gray-400 text-sm mt-1">

@@ -652,7 +652,7 @@ const MarketingPage = () => {
   };
 
   return (
-    <div className="bg-gold-50 dark:bg-gray-900 w-full min-h-screen">
+    <div className="bg-[var(--page)] text-slate-900 dark:text-slate-100 w-full min-h-screen">
       <div className="max-w-6xl mx-auto p-4 sm:p-6">
         {/* Top Header */}
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-5">
@@ -661,7 +661,7 @@ const MarketingPage = () => {
               <FiTrendingUp className="w-5 h-5 text-black" />
             </div>
             <div>
-              <h1 className="text-2xl font-bold text-gray-900 dark:text-white">Marketing Hub</h1>
+              <h1 className="font-display text-2xl font-bold tracking-tight text-slate-900 dark:text-white">Marketing Hub</h1>
               <p className="text-xs text-gray-500">Create and schedule social posts, send offers, and manage coupons & banners — all in one place</p>
             </div>
           </div>

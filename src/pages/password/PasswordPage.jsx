@@ -162,7 +162,7 @@ export default function PasswordPage() {
   };
 
   return (
-    <div className="p-6 min-h-screen bg-gold-50">
+    <div className="p-4 sm:p-6 lg:p-7 min-h-screen bg-[var(--page)] text-slate-900 dark:text-slate-100">
       <PageHeader
         title="Password Management"
         subtitle="View and reset passwords for drivers, sellers, and promotors."

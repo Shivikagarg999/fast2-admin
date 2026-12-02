@@ -37,7 +37,7 @@ const StatCard = ({ icon, label, value, hint }) => (
       {icon}
       {label}
     </div>
-    <div className="text-2xl font-bold text-gray-900 mt-2">{typeof value === 'string' ? value : fmt(value)}</div>
+    <div className="font-display text-2xl font-bold tracking-tight text-slate-900 mt-2">{typeof value === 'string' ? value : fmt(value)}</div>
     {hint && <div className="text-xs text-gray-400 mt-1">{hint}</div>}
   </div>
 );
@@ -116,7 +116,7 @@ const AnalyticsDashboard = () => {
     <div className="p-6">
       <div className="flex justify-between items-center mb-6 flex-wrap gap-3">
         <div>
-          <h1 className="text-2xl font-bold text-gray-900">Analytics</h1>
+          <h1 className="font-display text-2xl font-bold tracking-tight text-slate-900">Analytics</h1>
           <p className="text-gray-500 mt-1 text-sm">
             Anonymous visitor activity on gmkart.com and the app. Counts start from when tracking went live.
           </p>

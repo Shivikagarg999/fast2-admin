@@ -495,7 +495,7 @@ const ShopsPage = () => {
                         <Building2 className="w-5 h-5 text-gray-900" />
                     </div>
                     <div>
-                        <h1 className="text-2xl font-bold text-gray-900">Shops</h1>
+                        <h1 className="font-display text-2xl font-bold tracking-tight text-slate-900">Shops</h1>
                         <p className="text-gray-500 mt-0.5 text-sm">Monitor and manage all seller shops across the platform</p>
                     </div>
                 </div>
@@ -542,7 +542,7 @@ const ShopsPage = () => {
                 <div className="bg-white p-5 rounded-2xl border border-gray-100 shadow-sm shadow-black/5">
                     <p className="text-sm font-medium text-gray-500">Verified Shops</p>
                     <div className="flex items-center justify-between mt-2">
-                        <h3 className="text-2xl font-bold text-gray-900">
+                        <h3 className="font-display text-2xl font-bold tracking-tight text-slate-900">
                             {shops.filter(s => s.isVerified).length}
                         </h3>
                         <div className="p-2 bg-gold-100 rounded-full text-gold-700">
@@ -553,7 +553,7 @@ const ShopsPage = () => {
                 <div className="bg-white p-5 rounded-2xl border border-gray-100 shadow-sm shadow-black/5">
                     <p className="text-sm font-medium text-gray-500">Currently Open</p>
                     <div className="flex items-center justify-between mt-2">
-                        <h3 className="text-2xl font-bold text-gray-900">
+                        <h3 className="font-display text-2xl font-bold tracking-tight text-slate-900">
                             {shops.filter(s => s.isOpen).length}
                         </h3>
                         <div className="p-2 bg-gold-100 rounded-full text-gold-700">

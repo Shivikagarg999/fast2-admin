@@ -138,7 +138,7 @@ const AdminManagement = () => {
   );
 
   return (
-    <div className="p-6 bg-gold-50 min-h-screen">
+    <div className="p-4 sm:p-6 lg:p-7 bg-[var(--page)] text-slate-900 dark:text-slate-100 min-h-screen">
       <PageHeader
         title="Admin Management"
         subtitle="Manage admin users and their permissions"

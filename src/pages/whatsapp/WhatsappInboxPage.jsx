@@ -345,7 +345,7 @@ const WhatsappInboxPage = () => {
   };
 
   return (
-    <div className="h-[calc(100vh-80px)] flex bg-white rounded-2xl shadow-sm shadow-black/5 border border-gray-100 overflow-hidden">
+    <div className="h-[calc(100vh-80px)] flex glass rounded-2xl overflow-hidden">
       {/* Conversation list */}
       <div className="w-[340px] border-r border-gray-100 flex flex-col bg-white">
         <div className="px-5 pt-5 pb-4 border-b border-gray-100">

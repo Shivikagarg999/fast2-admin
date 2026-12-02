@@ -163,7 +163,7 @@ const EditPromotorPage = () => {
   }
 
   return (
-    <div className="bg-gold-50 min-h-screen py-8">
+    <div className="bg-[var(--page)] text-slate-900 dark:text-slate-100 min-h-screen py-5 sm:py-8">
       <div className="max-w-4xl mx-auto px-4">
         <Card className="sm:!p-8">
           {/* Header with back button */}
@@ -174,7 +174,7 @@ const EditPromotorPage = () => {
             >
               <FiArrowLeft className="w-4 h-4" />
             </button>
-            <h1 className="text-2xl font-bold text-gray-900 flex items-center gap-2">
+            <h1 className="font-display text-2xl font-bold tracking-tight text-slate-900 flex items-center gap-2">
               <FiUser className="text-gold-600" /> Edit Promotor
             </h1>
           </div>

@@ -175,9 +175,9 @@ const EditWarehouse = () => {
   }
 
   return (
-    <div className="bg-gold-50 min-h-screen py-8">
+    <div className="bg-[var(--page)] text-slate-900 dark:text-slate-100 min-h-screen py-5 sm:py-8">
       <div className="max-w-4xl mx-auto px-4">
-        <div className="bg-white rounded-2xl shadow-sm shadow-black/5 border border-gray-100 p-6">
+        <div className="glass rounded-2xl p-6">
           {/* Header with back button */}
           <div className="flex items-center mb-6">
             <button
@@ -186,7 +186,7 @@ const EditWarehouse = () => {
             >
               <FiArrowLeft className="w-5 h-5" />
             </button>
-            <h1 className="text-2xl font-bold text-gray-900 dark:text-white flex items-center">
+            <h1 className="font-display text-2xl font-bold tracking-tight text-slate-900 dark:text-white flex items-center">
               <FiPackage className="mr-2" /> Edit Warehouse
             </h1>
           </div>

@@ -390,7 +390,7 @@ const SellerPayouts = () => {
   const totalOrderAmount = payouts.reduce((sum, p) => sum + (p.orderAmount || 0), 0);
 
   return (
-    <div className="p-6 bg-gold-50 min-h-screen">
+    <div className="p-4 sm:p-6 lg:p-7 bg-[var(--page)] text-slate-900 dark:text-slate-100 min-h-screen">
       <PageHeader
         title="Seller Payouts"
         subtitle={aggregatedView ? 'Showing total payout per seller' : 'Showing per-order payouts'}

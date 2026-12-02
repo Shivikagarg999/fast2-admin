@@ -382,7 +382,7 @@ const PoliciesManagement = () => {
 
   if (loading) {
     return (
-      <div className="bg-gold-50 min-h-screen p-6">
+      <div className="bg-[var(--page)] text-slate-900 dark:text-slate-100 min-h-screen p-4 sm:p-6 lg:p-7">
         <div className="max-w-6xl mx-auto">
           <div className="flex items-center justify-between mb-6">
             <div className="h-8 bg-gray-200 rounded-lg w-64 animate-pulse"></div>
@@ -410,7 +410,7 @@ const PoliciesManagement = () => {
   const currentPolicyType = policyTypes.find(p => p.value === selectedPolicyType)?.label || selectedPolicyType;
 
   return (
-    <div className="bg-gold-50 min-h-screen p-6">
+    <div className="bg-[var(--page)] text-slate-900 dark:text-slate-100 min-h-screen p-4 sm:p-6 lg:p-7">
       <div className="max-w-6xl mx-auto">
         <PageHeader
           title="Legal Policies Management"

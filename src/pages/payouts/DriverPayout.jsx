@@ -625,7 +625,7 @@ const DriverPayouts = () => {
   const totalPayoutAmount = payouts.reduce((sum, p) => sum + (p.amount || p.totalAmount || 0), 0);
 
   return (
-    <div className="p-6 bg-gold-50 min-h-screen">
+    <div className="p-4 sm:p-6 lg:p-7 bg-[var(--page)] text-slate-900 dark:text-slate-100 min-h-screen">
       <PageHeader
         title="Driver Earnings & Payouts"
         subtitle={aggregatedView ? 'Showing earnings aggregated by driver' : 'Showing all individual earnings'}

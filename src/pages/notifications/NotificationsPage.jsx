@@ -407,7 +407,7 @@ const NotificationsPage = () => {
   );
 
   return (
-    <div className="p-6 bg-gold-50 min-h-screen">
+    <div className="p-4 sm:p-6 lg:p-7 bg-[var(--page)] text-slate-900 dark:text-slate-100 min-h-screen">
       <PageHeader
         title="Push Notifications"
         subtitle="Send Firebase push notifications now, or schedule them for later — including recurring weekly sends. They also appear in the app's notification inbox."
@@ -421,7 +421,7 @@ const NotificationsPage = () => {
       )}
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <form onSubmit={handleSend} className="bg-white rounded-2xl shadow-sm shadow-black/5 border border-gray-100 p-6 space-y-5">
+        <form onSubmit={handleSend} className="glass rounded-2xl p-6 space-y-5">
           <h2 className="text-lg font-semibold text-gray-900 flex items-center gap-2">
             <FiBell className="w-5 h-5" /> Compose
           </h2>
@@ -645,7 +645,7 @@ const NotificationsPage = () => {
           </button>
         </form>
 
-        <div className="bg-white rounded-2xl shadow-sm shadow-black/5 border border-gray-100 p-6">
+        <div className="glass rounded-2xl p-6">
           <div className="flex items-center gap-2 mb-4">
             <button
               onClick={() => setRightTab('scheduled')}
@@ -768,7 +768,7 @@ const NotificationsPage = () => {
       </div>
 
       {/* ================= EDITABLE AUTOMATED ORDER NUDGES ================= */}
-      <div className="mt-6 bg-white rounded-2xl shadow-sm shadow-black/5 border border-gray-100 p-6">
+      <div className="mt-6 glass rounded-2xl p-6">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4 pb-3 border-b border-gray-100">
           <div>
             <h2 className="text-lg font-semibold text-gray-900">

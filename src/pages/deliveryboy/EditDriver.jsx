@@ -259,7 +259,7 @@ const EditDriver = () => {
   }
 
   return (
-    <div className="bg-gold-50 dark:bg-gray-900 min-h-screen py-8">
+    <div className="bg-[var(--page)] text-slate-900 dark:text-slate-100 min-h-screen py-5 sm:py-8">
       <div className="max-w-4xl mx-auto px-4">
         <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-sm shadow-black/5 border border-gray-100 p-6">
           <div className="flex items-center mb-6">
