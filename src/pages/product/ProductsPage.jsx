@@ -1,5 +1,6 @@
 import DetailsGrid from "../../components/common/DetailsGrid";
 import Button from "../../components/common/Button";
+import PageHeader from "../../components/ui/PageHeader";
 import { useEffect, useState, useMemo } from "react";
 import axios from "axios";
 import { UNIT_GROUPS, SELLING_UNIT_OPTIONS } from "../../constants/units";
@@ -1257,38 +1258,16 @@ const ProductsPage = () => {
   };
 
   return (
-    <div
-      style={{ backgroundColor: "#fffcf2", minHeight: "100vh", width: "100%" }}
-      className="dark:bg-gray-900"
-    >
-      <div style={{ maxWidth: "1280px", margin: "0 auto", padding: "24px" }}>
-        <div style={{ display: "flex", flexDirection: "column", gap: "24px" }}>
-          <div
-            style={{ display: "flex", flexDirection: "column", gap: "16px" }}
-          >
-            <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
-              <FiPackage
-                style={{ width: "24px", height: "24px", color: "#b3860f" }}
-              />
-              <h1
-                style={{
-                  fontSize: "24px",
-                  fontWeight: "bold",
-                  color: "#111827",
-                }}
-                className="dark:text-white"
-              >
-                Products Management
-              </h1>
-            </div>
+    <div className="min-h-screen w-full bg-[var(--page)] text-slate-900 dark:text-slate-100">
+      <div className="max-w-7xl mx-auto p-4 sm:p-6 lg:p-7">
+        <div className="flex flex-col gap-5">
+          <PageHeader
+            title="Products Management"
+            subtitle={`${filteredProducts.length} items`}
+          />
 
-            <div
-              style={{
-                display: "flex",
-                gap: "16px",
-                borderBottom: "1px solid #e5e7eb",
-              }}
-            >
+          <div className="flex flex-col gap-4">
+            <div className="flex gap-4 border-b border-gray-200 dark:border-white/10">
               <button
                 onClick={() => setActiveTab("products")}
                 style={{
@@ -1311,14 +1290,7 @@ const ProductsPage = () => {
 
           {activeTab === "products" && (
             <>
-              <div
-                style={{
-                  display: "flex",
-                  justifyContent: "space-between",
-                  alignItems: "center",
-                  marginBottom: "24px",
-                }}
-              >
+              <div className="flex flex-wrap justify-between items-center gap-3 mb-4">
                 <div
                   style={{ display: "flex", alignItems: "center", gap: "12px" }}
                 >

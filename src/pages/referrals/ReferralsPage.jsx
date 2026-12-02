@@ -37,15 +37,10 @@ const ReferralsPage = () => {
   };
 
   return (
-    <div className="p-6 bg-gold-50 min-h-screen">
+    <div className="p-4 sm:p-6 lg:p-7 bg-[var(--page)] min-h-screen">
       <PageHeader
-        title={
-          <span className="flex items-center gap-2">
-            <FiGift className="w-6 h-6" />
-            Referrals
-          </span>
-        }
-        subtitle="Every user gets a referral code to share. This shows how many people signed up with each user's code, and how many of those actually went on to place an order — use it to decide who to pay for referrals."
+        title="Referrals"
+        subtitle="Every user gets a referral code to share. This shows signups, orders placed, and wallet balances."
         actions={
           <Button variant="outline" onClick={fetchReferrals}>
             <FiRefreshCw className="w-4 h-4" />

@@ -21,6 +21,7 @@ import Modal from "../components/common/Modal";
 import Button from "../components/common/Button";
 import Tabs from "../components/common/Tabs";
 import DetailsGrid from "../components/common/DetailsGrid";
+import PageHeader from "../components/ui/PageHeader";
 import usePermissions from "../hooks/usePermissions";
 import { PERMISSIONS } from "../config/permissions";
 
@@ -443,34 +444,34 @@ const UsersPage = () => {
       backgroundColor: '#f3bf2e',
       color: '#111827',
       border: 'none',
-      borderRadius: '9999px',
-      padding: '10px 20px',
+      borderRadius: '12px',
+      padding: '9px 16px',
       cursor: 'pointer',
       display: 'flex',
       alignItems: 'center',
       gap: '8px',
-      fontSize: '14px',
+      fontSize: '13px',
       fontWeight: '600'
     },
     secondary: {
-      backgroundColor: '#ffffff',
+      backgroundColor: 'var(--panel, #ffffff)',
       color: '#374151',
-      border: '1px solid #e5e7eb',
-      borderRadius: '9999px',
-      padding: '10px 20px',
+      border: '1px solid var(--line, #e5e7eb)',
+      borderRadius: '12px',
+      padding: '9px 16px',
       cursor: 'pointer',
       display: 'flex',
       alignItems: 'center',
       gap: '8px',
-      fontSize: '14px',
+      fontSize: '13px',
       fontWeight: '600'
     },
     danger: {
       backgroundColor: '#dc2626',
       color: '#ffffff',
       border: 'none',
-      borderRadius: '9999px',
-      padding: '8px 16px',
+      borderRadius: '12px',
+      padding: '8px 14px',
       cursor: 'pointer',
       display: 'flex',
       alignItems: 'center',
@@ -480,21 +481,21 @@ const UsersPage = () => {
       backgroundColor: '#111827',
       color: '#ffffff',
       border: 'none',
-      borderRadius: '9999px',
-      padding: '10px 20px',
+      borderRadius: '12px',
+      padding: '9px 16px',
       cursor: 'pointer',
       display: 'flex',
       alignItems: 'center',
       gap: '8px',
-      fontSize: '14px',
+      fontSize: '13px',
       fontWeight: '600'
     },
     outline: {
       backgroundColor: 'transparent',
       color: '#b3860f',
       border: '1px solid #f3bf2e',
-      borderRadius: '9999px',
-      padding: '8px 16px',
+      borderRadius: '12px',
+      padding: '8px 14px',
       cursor: 'pointer',
       display: 'flex',
       alignItems: 'center',
@@ -503,135 +504,56 @@ const UsersPage = () => {
   };
 
   return (
-    <div
-      style={{ backgroundColor: '#fffcf2', minHeight: '100vh', width: '100%' }}
-      className="dark:bg-gray-900"
-    >
-      <div style={{ maxWidth: '1280px', margin: '0 auto', padding: '24px' }}>
-        <div style={{ display: "flex", flexDirection: "column", gap: "24px" }}>
-          {/* Header */}
-          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: "16px" }}>
-            <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
-              <div style={{ width: '40px', height: '40px', borderRadius: '9999px', backgroundColor: '#f3bf2e', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                <FiUsers style={{ width: "20px", height: "20px", color: "#111827" }} />
-              </div>
-              <h1 style={{
-                fontSize: "24px",
-                fontWeight: "bold",
-                color: "#111827"
-              }} className="dark:text-white">
-                Users
-              </h1>
-              <span style={{
-                padding: "4px 12px",
-                fontSize: "12px",
-                fontWeight: "600",
-                backgroundColor: "#fef6dc",
-                color: "#8c680c",
-                borderRadius: "9999px"
-              }}>
-                {filteredUsers.length} total
-              </span>
-            </div>
-          </div>
-
-          {/* Search and Filters */}
-          <div style={{ display: "flex", gap: "12px", marginBottom: "24px", flexWrap: 'wrap' }}>
-            {/* Search Input */}
-            <div style={{ flex: 1, minWidth: '220px', position: 'relative' }}>
-              <FiSearch style={{
-                position: 'absolute',
-                left: '16px',
-                top: '50%',
-                transform: 'translateY(-50%)',
-                color: '#9ca3af',
-                width: '16px',
-                height: '16px'
-              }} />
-              <input
-                type="text"
-                placeholder="Search by name, email, phone..."
-                style={{
-                  width: '100%',
-                  padding: '10px 14px 10px 42px',
-                  borderRadius: '9999px',
-                  border: '1px solid #e5e7eb',
-                  backgroundColor: '#ffffff',
-                  color: '#111827',
-                  fontSize: '14px'
-                }}
-                value={search}
-                onChange={(e) => setSearch(e.target.value)}
-              />
-            </div>
-
-            {/* Role Filter */}
-            {roles.length > 0 && (
-              <div style={{ width: '180px' }}>
-                <select
-                  style={{
-                    width: '100%',
-                    padding: '10px 14px',
-                    borderRadius: '9999px',
-                    border: '1px solid #e5e7eb',
-                    backgroundColor: '#ffffff',
-                    color: '#111827',
-                    fontSize: '14px'
-                  }}
-                  value={roleFilter}
-                  onChange={(e) => setRoleFilter(e.target.value)}
-                >
-                  <option value="">All Roles</option>
-                  {roles.map(role => (
-                    <option key={role} value={role}>{role}</option>
-                  ))}
-                </select>
-              </div>
-            )}
-
-            {/* Add User Button */}
-            {hasPermission(PERMISSIONS.USERS_CREATE) && (
-              <Button variant="primary" size="md" onClick={openAddUserModal}>
-                <FiUserPlus style={{ width: "16px", height: "16px" }} />
-                Add User
+    <div className="min-h-screen w-full bg-[var(--page)] text-slate-900 dark:text-slate-100">
+      <div className="max-w-7xl mx-auto p-4 sm:p-6 lg:p-7 space-y-5">
+        <PageHeader
+          title="Users"
+          subtitle={`${filteredUsers.length} total users`}
+          actions={
+            <>
+              {hasPermission(PERMISSIONS.USERS_CREATE) && (
+                <Button variant="primary" size="md" onClick={openAddUserModal}>
+                  <FiUserPlus className="w-4 h-4" />
+                  Add User
+                </Button>
+              )}
+              <Button variant="dark" size="md" onClick={downloadCSV}>
+                <FiDownload className="w-4 h-4" />
+                Download CSV
               </Button>
-            )}
-            <button
-              onClick={downloadCSV}
-              style={{
-                backgroundColor: "#111827",
-                color: "#ffffff",
-                border: "none",
-                borderRadius: "9999px",
-                padding: "10px 18px",
-                cursor: "pointer",
-                display: "flex",
-                alignItems: "center",
-                gap: "8px",
-                fontSize: "14px",
-                fontWeight: "600",
-                transition: "all 0.2s"
-              }}
-              onMouseEnter={(e) => e.target.style.backgroundColor = "#000000"}
-              onMouseLeave={(e) => e.target.style.backgroundColor = "#111827"}
-            >
-              <FiDownload style={{ width: "16px", height: "16px" }} />
-              Download CSV
-            </button>
+            </>
+          }
+        />
+
+        {/* Search and Filters */}
+        <div className="glass rounded-2xl p-3 sm:p-4 flex flex-col sm:flex-row gap-3 items-stretch sm:items-center">
+          <div className="relative flex-1 min-w-0">
+            <FiSearch className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+            <input
+              type="text"
+              placeholder="Search by name, email, phone..."
+              className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-gray-200 dark:border-white/10 bg-white dark:bg-slate-900/60 text-sm text-slate-900 dark:text-slate-100"
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+            />
           </div>
+
+          {roles.length > 0 && (
+            <select
+              className="w-full sm:w-44 px-3.5 py-2.5 rounded-xl border border-gray-200 dark:border-white/10 bg-white dark:bg-slate-900/60 text-sm text-slate-900 dark:text-slate-100"
+              value={roleFilter}
+              onChange={(e) => setRoleFilter(e.target.value)}
+            >
+              <option value="">All Roles</option>
+              {roles.map(role => (
+                <option key={role} value={role}>{role}</option>
+              ))}
+            </select>
+          )}
         </div>
-      </div>
 
       {/* Users Table */}
-      <div style={{
-        backgroundColor: "#ffffff",
-        borderRadius: "20px",
-        boxShadow: "0 1px 3px 0 rgba(0, 0, 0, 0.06)",
-        border: "1px solid #f3f4f6",
-        overflow: "hidden",
-        maxWidth: '1280px',
-        margin: '0 auto'
-      }} className="dark:bg-gray-800">
+      <div className="glass rounded-2xl overflow-hidden">
         <div style={{ overflowX: "auto" }}>
           <table style={{ width: "100%" }} className="min-w-full divide-y divide-gray-200 dark:divide-gray-700">
             <thead style={{ backgroundColor: "#fffcf2" }} className="dark:bg-gray-900">
@@ -1102,6 +1024,7 @@ const UsersPage = () => {
           </div>
         </div>
       )}
+      </div>
 
       {/* Add User Modal */}
       {showAddUserModal && (
