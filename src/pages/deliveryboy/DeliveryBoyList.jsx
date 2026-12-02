@@ -1,5 +1,6 @@
 import { useEffect, useState, useMemo } from "react";
 import Button from "../../components/common/Button";
+import Loader from "../../components/ui/Loader";
 import axios from "axios";
 import { FiEdit, FiTrash2, FiPlus, FiUser, FiX, FiPhone, FiMail, FiCheckCircle, FiDollarSign, FiEye, FiDownload, FiFileText } from "react-icons/fi";
 import { useNavigate } from "react-router-dom";
@@ -354,10 +355,7 @@ const DriverList = () => {
                 {loading ? (
                   <tr>
                     <td colSpan={6} className="text-center py-8">
-                      <div className="flex items-center justify-center">
-                        <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-gold-500"></div>
-                        <span className="ml-2 text-gray-500 dark:text-gray-400">Loading drivers...</span>
-                      </div>
+                      <Loader size="sm" label="Loading drivers..." />
                     </td>
                   </tr>
                 ) : currentDrivers.length === 0 ? (

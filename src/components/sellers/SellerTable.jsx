@@ -1,4 +1,5 @@
 import { Eye, Edit, ToggleLeft, ToggleRight } from 'lucide-react';
+import Loader from '../ui/Loader';
 
 const SellerTable = ({ sellers, loading, onViewDetails, onToggleStatus }) => {
   const getStatusBadge = (status) => {
@@ -30,10 +31,7 @@ const SellerTable = ({ sellers, loading, onViewDetails, onToggleStatus }) => {
   if (loading) {
     return (
       <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700 p-8">
-        <div className="text-center">
-          <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600 mx-auto"></div>
-          <p className="mt-2 text-gray-500 dark:text-gray-400">Loading sellers...</p>
-        </div>
+        <Loader label="Loading sellers..." />
       </div>
     );
   }

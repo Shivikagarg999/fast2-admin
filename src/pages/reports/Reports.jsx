@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import axios from "axios";
+import Loader from "../../components/ui/Loader";
 import {
   FiBarChart2,
   FiDownload,
@@ -711,10 +712,7 @@ const ReportsPage = () => {
                 {loading ? (
                   <tr>
                     <td colSpan={8} className="text-center py-8">
-                      <div className="flex items-center justify-center">
-                        <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-blue-600"></div>
-                        <span className="ml-2 text-gray-500">Loading report...</span>
-                      </div>
+                      <Loader size="sm" label="Loading report..." />
                     </td>
                   </tr>
                 ) : reportData.length === 0 ? (

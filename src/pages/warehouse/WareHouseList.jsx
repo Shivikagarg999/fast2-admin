@@ -3,6 +3,7 @@ import Button from "../../components/ui/Button";
 import Card from "../../components/ui/Card";
 import Badge from "../../components/ui/Badge";
 import PageHeader from "../../components/ui/PageHeader";
+import Loader from "../../components/ui/Loader";
 import axios from "axios";
 import { FiEdit, FiTrash2, FiPlus, FiPackage, FiX, FiMapPin, FiThermometer } from "react-icons/fi";
 import { useNavigate } from "react-router-dom";
@@ -187,10 +188,7 @@ const WarehouseList = () => {
                 {loading ? (
                   <tr>
                     <td colSpan={6} className="text-center py-10">
-                      <div className="flex items-center justify-center">
-                        <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-gold-500"></div>
-                        <span className="ml-2 text-gray-500">Loading warehouses...</span>
-                      </div>
+                      <Loader size="sm" label="Loading warehouses..." />
                     </td>
                   </tr>
                 ) : currentWarehouses.length === 0 ? (

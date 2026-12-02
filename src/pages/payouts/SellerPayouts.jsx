@@ -4,6 +4,7 @@ import Card from "../../components/ui/Card";
 import Badge from "../../components/ui/Badge";
 import StatCard from "../../components/ui/StatCard";
 import PageHeader from "../../components/ui/PageHeader";
+import Loader from "../../components/ui/Loader";
 import { FiDollarSign, FiUsers, FiRefreshCw, FiEye, FiX, FiTrendingUp, FiCheck, FiPackage, FiCreditCard, FiToggleLeft, FiToggleRight } from 'react-icons/fi';
 
 const SellerPayouts = () => {
@@ -835,9 +836,8 @@ const SellerPayouts = () => {
 
             <div className="p-6">
               {loadingDetails ? (
-                <div className="text-center py-8">
-                  <FiRefreshCw className="w-8 h-8 animate-spin mx-auto text-gold-500" />
-                  <p className="text-gray-600 mt-2">Loading details...</p>
+                <div className="py-8">
+                  <Loader label="Loading details..." />
                 </div>
               ) : sellerDetails ? (
                 <div className="space-y-6">

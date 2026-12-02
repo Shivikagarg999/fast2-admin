@@ -1,4 +1,5 @@
 import { useState, useRef, useEffect } from "react";
+import Loader from "../ui/Loader";
 import {
   FiChevronDown,
   FiChevronLeft,
@@ -329,9 +330,8 @@ export default function Header({ toggleSidebar, darkMode, toggleTheme, isSidebar
                         </button>
                       </div>
                     ) : loading ? (
-                      <div className="px-4 py-8 text-center">
-                        <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-gold-500 mx-auto"></div>
-                        <p className="text-sm text-gray-500 dark:text-gray-400 mt-2">Loading orders...</p>
+                      <div className="px-4 py-8">
+                        <Loader size="sm" label="Loading orders..." />
                       </div>
                     ) : freshOrders.length > 0 ? (
                       freshOrders.map((order) => (

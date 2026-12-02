@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import axios from "axios";
 import { FiUser, FiPhone, FiMail, FiMapPin, FiCalendar, FiCreditCard, FiArrowLeft, FiCheckCircle } from "react-icons/fi";
 import { useNavigate, useParams } from "react-router-dom";
+import Loader from "../../components/ui/Loader";
 
 const EditDriver = () => {
   const [loading, setLoading] = useState(false);
@@ -254,11 +255,7 @@ const EditDriver = () => {
   ];
 
   if (fetching && id) {
-    return (
-      <div className="bg-gold-50 dark:bg-gray-900 min-h-screen flex items-center justify-center">
-        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-gold-500"></div>
-      </div>
-    );
+    return <Loader size="lg" fullPage />;
   }
 
   return (

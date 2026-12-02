@@ -457,15 +457,13 @@ const Sidebar = ({ isOpen, onClose, isCollapsed }) => {
                   className="flex items-center justify-center"
                   onClick={handleLinkClick}
                 >
-                  <div className="bg-white rounded-2xl shadow-sm px-4 py-2.5 w-full flex items-center justify-center">
-                    <img
-                      src={Logo}
-                      alt="GMKart Admin"
-                      height={28}
-                      width={110}
-                      className="object-contain transition-all duration-300 hover:scale-105"
-                    />
-                  </div>
+                  <img
+                    src={Logo}
+                    alt="GMKart Admin"
+                    height={28}
+                    width={110}
+                    className="object-contain transition-all duration-300 hover:scale-105"
+                  />
                 </Link>
                 <div className="mt-3 hidden lg:flex items-center justify-center space-x-2">
                   <div className="w-1.5 h-1.5 rounded-full bg-emerald-600 animate-pulse"></div>

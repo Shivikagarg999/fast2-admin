@@ -2,6 +2,7 @@ import { useEffect, useState, useMemo } from "react";
 import axios from "axios";
 import { FiArrowLeft, FiPackage, FiCheckCircle, FiClock, FiX, FiUser } from "react-icons/fi";
 import { useNavigate, useParams } from "react-router-dom";
+import Loader from "../../components/ui/Loader";
 
 const DriverOrders = () => {
   const [orders, setOrders] = useState([]);
@@ -178,10 +179,7 @@ const DriverOrders = () => {
                 {loading ? (
                   <tr>
                     <td colSpan={5} className="text-center py-8">
-                      <div className="flex items-center justify-center">
-                        <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-blue-600"></div>
-                        <span className="ml-2 text-gray-500 dark:text-gray-400">Loading orders...</span>
-                      </div>
+                      <Loader size="sm" label="Loading orders..." />
                     </td>
                   </tr>
                 ) : currentOrders.length === 0 ? (

@@ -3,6 +3,7 @@ import Button from "../../components/ui/Button";
 import Card from "../../components/ui/Card";
 import Badge from "../../components/ui/Badge";
 import PageHeader from "../../components/ui/PageHeader";
+import Loader from "../../components/ui/Loader";
 import { useNavigate } from 'react-router-dom';
 import {
   FiPlus,
@@ -165,9 +166,8 @@ const RoleManagement = () => {
         </div>
 
         {loading ? (
-          <div className="p-12 text-center">
-            <div className="inline-block animate-spin rounded-full h-8 w-8 border-b-2 border-gold-500"></div>
-            <p className="mt-4 text-gray-500">Loading roles...</p>
+          <div className="p-12">
+            <Loader label="Loading roles..." />
           </div>
         ) : filteredRoles.length === 0 ? (
           <div className="p-12 text-center">

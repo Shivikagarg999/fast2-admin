@@ -1,5 +1,6 @@
 import { useState, useEffect, useCallback } from 'react';
 import Button from "../../components/common/Button";
+import Loader from "../../components/ui/Loader";
 import {
     Building2, RefreshCw, Search, X,
     MapPin, CheckCircle, XCircle, Trash2,
@@ -633,10 +634,7 @@ const ShopsPage = () => {
                             {loading && !shops.length ? (
                                 <tr>
                                     <td colSpan="6" className="px-6 py-12">
-                                        <div className="flex flex-col items-center justify-center text-gray-400">
-                                            <Loader2 className="w-8 h-8 animate-spin mb-2" />
-                                            <p>Loading shops...</p>
-                                        </div>
+                                        <Loader label="Loading shops..." />
                                     </td>
                                 </tr>
                             ) : shops.length === 0 ? (

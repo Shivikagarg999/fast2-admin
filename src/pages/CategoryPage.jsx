@@ -5,6 +5,7 @@ import Button from "../components/common/Button";
 import DetailsGrid from "../components/common/DetailsGrid";
 import Badge from "../components/ui/Badge";
 import PageHeader from "../components/ui/PageHeader";
+import Loader from "../components/ui/Loader";
 import usePermissions from "../hooks/usePermissions";
 import { PERMISSIONS } from "../config/permissions";
 
@@ -646,10 +647,7 @@ const CategoriesPage = () => {
                                 {loading ? (
                                     <tr>
                                         <td colSpan={7} className="text-center py-8">
-                                            <div className="flex items-center justify-center">
-                                                <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-gold-500"></div>
-                                                <span className="ml-2 text-gray-500 dark:text-gray-400">Loading categories...</span>
-                                            </div>
+                                            <Loader size="sm" label="Loading categories..." />
                                         </td>
                                     </tr>
                                 ) : currentCategories.length === 0 ? (

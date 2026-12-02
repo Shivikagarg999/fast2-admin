@@ -3,6 +3,7 @@ import Button from "../../components/common/Button";
 import { FiPlus, FiEdit2, FiTrash2, FiToggleLeft, FiToggleRight, FiClock, FiImage, FiX, FiCheck, FiAlertCircle, FiChevronLeft, FiChevronRight } from "react-icons/fi";
 import PageHeader from "../../components/ui/PageHeader";
 import Badge from "../../components/ui/Badge";
+import Loader from "../../components/ui/Loader";
 
 const BASE_URL = `${(import.meta.env.DEV ? import.meta.env.VITE_BASE_URL : null) || 'https://admin.gmkart.com/proxy'}/api/admin/popups`;
 const LIMIT = 10;
@@ -429,9 +430,8 @@ const PopupManagement = () => {
         </div>
 
         {loading ? (
-          <div className="text-center py-12">
-            <div className="inline-block animate-spin rounded-full h-8 w-8 border-b-2 border-gold-500"></div>
-            <p className="mt-3 text-sm text-gray-500">Loading popups...</p>
+          <div className="py-12">
+            <Loader label="Loading popups..." />
           </div>
         ) : popups.length === 0 ? (
           <div className="text-center py-12 text-gray-400">

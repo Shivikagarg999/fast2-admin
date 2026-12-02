@@ -1,5 +1,6 @@
 import { useEffect, useState, useCallback } from "react";
 import { useSearchParams } from "react-router-dom";
+import Loader from "../../components/ui/Loader";
 import {
   FiImage,
   FiDownload,
@@ -2023,9 +2024,8 @@ const MarketingPage = () => {
                 </div>
 
                 {loadingScheduledPosts ? (
-                  <div className="bg-white rounded-2xl border border-gray-100 shadow-sm shadow-black/5 p-12 text-center">
-                    <FiLoader className="w-8 h-8 animate-spin text-gold-600 mx-auto mb-2" />
-                    <p className="text-sm text-gray-500">Loading scheduled posts...</p>
+                  <div className="bg-white rounded-2xl border border-gray-100 shadow-sm shadow-black/5 p-12">
+                    <Loader label="Loading scheduled posts..." />
                   </div>
                 ) : scheduledPosts.length === 0 ? (
                   <div className="bg-white rounded-2xl border border-gray-100 shadow-sm shadow-black/5 p-12 text-center">

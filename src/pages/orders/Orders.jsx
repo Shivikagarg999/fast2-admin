@@ -17,6 +17,7 @@ import { PERMISSIONS } from "../../config/permissions";
 import WhatsappOrdersTab from "./WhatsappOrdersTab";
 import PageHeader from "../../components/ui/PageHeader";
 import Badge from "../../components/ui/Badge";
+import Loader from "../../components/ui/Loader";
 
 const BASE_URL = (import.meta.env.DEV ? import.meta.env.VITE_BASE_URL : null) || 'https://admin.gmkart.com/proxy';
 
@@ -638,10 +639,7 @@ const OrdersPage = () => {
                                 {loading ? (
                                     <tr>
                                         <td colSpan={11} className="text-center py-8">
-                                            <div className="flex items-center justify-center">
-                                                <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-gold-500"></div>
-                                                <span className="ml-2 text-gray-500">Loading orders...</span>
-                                            </div>
+                                            <Loader size="sm" label="Loading orders..." />
                                         </td>
                                     </tr>
                                 ) : orders.length === 0 ? (

@@ -65,13 +65,11 @@ export default function LoginPage() {
     <div className="h-screen w-screen bg-gold-50 flex items-center justify-center p-4 overflow-hidden">
       <div className="w-full max-w-md">
         <div className="flex justify-center mb-6">
-          <div className="bg-white rounded-2xl shadow-sm px-6 py-4">
-            <img
-              src={Logo}
-              alt="GMKart Logo"
-              className="h-24 lg:h-28 object-contain"
-            />
-          </div>
+          <img
+            src={Logo}
+            alt="GMKart Logo"
+            className="h-24 lg:h-28 object-contain"
+          />
         </div>
 
         <div className="bg-white border border-gray-100 rounded-2xl shadow-sm shadow-black/5 p-6 lg:p-8">

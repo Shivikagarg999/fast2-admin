@@ -3,6 +3,7 @@ import Button from "../../components/ui/Button";
 import Card from "../../components/ui/Card";
 import Badge from "../../components/ui/Badge";
 import PageHeader from "../../components/ui/PageHeader";
+import Loader from "../../components/ui/Loader";
 import {
     FiCreditCard,
     FiEye,
@@ -331,10 +332,7 @@ const OnlinePay = () => {
                                     {loading ? (
                                         <tr>
                                             <td colSpan={7} className="px-6 py-8 text-center">
-                                                <div className="flex justify-center">
-                                                    <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-gold-500"></div>
-                                                </div>
-                                                <p className="mt-2 text-gray-500">Loading orders...</p>
+                                                <Loader label="Loading orders..." />
                                             </td>
                                         </tr>
                                     ) : orders.length === 0 ? (

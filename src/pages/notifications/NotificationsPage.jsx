@@ -61,6 +61,10 @@ const NotificationsPage = () => {
   const [totalPages, setTotalPages] = useState(1);
   const [scheduled, setScheduled] = useState([]);
   const [loadingScheduled, setLoadingScheduled] = useState(true);
+  const [promoRules, setPromoRules] = useState([]);
+  const [loadingPromoRules, setLoadingPromoRules] = useState(true);
+  const [savingRuleKey, setSavingRuleKey] = useState(null);
+  const [runningRuleKey, setRunningRuleKey] = useState(null);
   const [toast, setToast] = useState(null);
   const [errors, setErrors] = useState([]);
 
@@ -105,12 +109,88 @@ const NotificationsPage = () => {
     }
   };
 
+  const fetchPromoRules = async () => {
+    setLoadingPromoRules(true);
+    try {
+      const res = await fetch(`${BASE_URL}/promo-rules`, { headers: getHeaders() });
+      const result = await res.json();
+      if (result.success) {
+        setPromoRules(result.data || []);
+      }
+    } catch (err) {
+      console.error(err);
+    } finally {
+      setLoadingPromoRules(false);
+    }
+  };
+
+  const handlePromoField = (key, field, value) => {
+    setPromoRules((prev) =>
+      prev.map((r) => (r.key === key ? { ...r, [field]: value } : r))
+    );
+  };
+
+  const handleSavePromoRule = async (rule) => {
+    setSavingRuleKey(rule.key);
+    try {
+      const res = await fetch(`${BASE_URL}/promo-rules/${rule.key}`, {
+        method: 'PUT',
+        headers: getHeaders(),
+        body: JSON.stringify({
+          isEnabled: rule.isEnabled,
+          title: rule.title,
+          body: rule.body,
+          scheduledTime: rule.scheduledTime,
+          cooldownDays: Number(rule.cooldownDays) || 0,
+          minWalletAmount: Number(rule.minWalletAmount) || 0,
+          couponCodeOverride: rule.couponCodeOverride || ''
+        })
+      });
+      const result = await res.json();
+      if (result.success) {
+        showToast(`${rule.label} settings saved!`);
+        fetchPromoRules();
+      } else {
+        showToast(result.message || 'Failed to save rule', 'error');
+      }
+    } catch (err) {
+      showToast(err.message || 'Network error', 'error');
+    } finally {
+      setSavingRuleKey(null);
+    }
+  };
+
+  const handleRunPromoRuleNow = async (rule) => {
+    if (!window.confirm(`Send "${rule.label}" notification right now to eligible customers?`)) return;
+    setRunningRuleKey(rule.key);
+    try {
+      const res = await fetch(`${BASE_URL}/promo-rules/${rule.key}/run`, {
+        method: 'POST',
+        headers: getHeaders(),
+        body: JSON.stringify({ ignoreCooldown: false })
+      });
+      const result = await res.json();
+      if (result.success) {
+        showToast(result.message || 'Notifications sent!');
+        fetchPromoRules();
+        fetchHistory(1);
+      } else {
+        showToast(result.message || 'Failed to send', 'error');
+      }
+    } catch (err) {
+      showToast(err.message || 'Network error', 'error');
+    } finally {
+      setRunningRuleKey(null);
+    }
+  };
+
   useEffect(() => {
     fetchHistory(page);
   }, [page]);
 
   useEffect(() => {
     fetchScheduled();
+    fetchPromoRules();
   }, []);
 
   const handleChange = (field, value) => setForm((prev) => ({ ...prev, [field]: value }));
@@ -685,6 +765,152 @@ const NotificationsPage = () => {
             </div>
           )}
         </div>
+      </div>
+
+      {/* ================= EDITABLE AUTOMATED ORDER NUDGES ================= */}
+      <div className="mt-6 bg-white rounded-2xl shadow-sm shadow-black/5 border border-gray-100 p-6">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4 pb-3 border-b border-gray-100">
+          <div>
+            <h2 className="text-lg font-semibold text-gray-900">
+              🎯 Automated Order Nudges (Editable)
+            </h2>
+            <p className="text-xs text-gray-500 mt-0.5">
+              Customize automated push + inbox reminders for Free Delivery, Wallet Balance, and Coupons. Use placeholders like{' '}
+              <code className="bg-gray-100 px-1 rounded">{'{{name}}'}</code>,{' '}
+              <code className="bg-gray-100 px-1 rounded">{'{{wallet}}'}</code>,{' '}
+              <code className="bg-gray-100 px-1 rounded">{'{{threshold}}'}</code>,{' '}
+              <code className="bg-gray-100 px-1 rounded">{'{{couponCode}}'}</code>,{' '}
+              <code className="bg-gray-100 px-1 rounded">{'{{discount}}'}</code>.
+            </p>
+          </div>
+        </div>
+
+        {loadingPromoRules ? (
+          <p className="text-sm text-gray-400 py-6 text-center">Loading automated rules...</p>
+        ) : (
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
+            {promoRules.map((rule) => (
+              <div key={rule.key} className="border border-gray-200 rounded-xl p-4 flex flex-col justify-between space-y-3 bg-gray-50/40">
+                <div className="space-y-3">
+                  <div className="flex items-start justify-between gap-2">
+                    <div>
+                      <h3 className="text-sm font-bold text-gray-900">{rule.label}</h3>
+                      <p className="text-[11px] text-gray-500 mt-0.5">{rule.description}</p>
+                    </div>
+                    <label className="inline-flex items-center gap-1.5 cursor-pointer text-xs font-semibold">
+                      <input
+                        type="checkbox"
+                        checked={Boolean(rule.isEnabled)}
+                        onChange={(e) => handlePromoField(rule.key, 'isEnabled', e.target.checked)}
+                        className="w-4 h-4 rounded accent-green-600"
+                      />
+                      <span className={rule.isEnabled ? 'text-green-700' : 'text-gray-400'}>
+                        {rule.isEnabled ? 'ON' : 'OFF'}
+                      </span>
+                    </label>
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-medium text-gray-700 mb-1">Title</label>
+                    <input
+                      type="text"
+                      maxLength={80}
+                      value={rule.title}
+                      onChange={(e) => handlePromoField(rule.key, 'title', e.target.value)}
+                      className="w-full px-3 py-1.5 text-xs rounded-lg border border-gray-300 bg-white text-gray-900"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-medium text-gray-700 mb-1">Message</label>
+                    <textarea
+                      rows={3}
+                      maxLength={300}
+                      value={rule.body}
+                      onChange={(e) => handlePromoField(rule.key, 'body', e.target.value)}
+                      className="w-full px-3 py-1.5 text-xs rounded-lg border border-gray-300 bg-white text-gray-900"
+                    />
+                  </div>
+
+                  <div className="grid grid-cols-2 gap-2">
+                    <div>
+                      <label className="block text-[11px] font-medium text-gray-600 mb-1">Daily Time (IST)</label>
+                      <input
+                        type="time"
+                        value={rule.scheduledTime || '11:00'}
+                        onChange={(e) => handlePromoField(rule.key, 'scheduledTime', e.target.value)}
+                        className="w-full px-2.5 py-1.5 text-xs rounded-lg border border-gray-300 bg-white text-gray-900"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-[11px] font-medium text-gray-600 mb-1">Cooldown (Days)</label>
+                      <input
+                        type="number"
+                        min={0}
+                        max={60}
+                        value={rule.cooldownDays ?? 3}
+                        onChange={(e) => handlePromoField(rule.key, 'cooldownDays', e.target.value)}
+                        className="w-full px-2.5 py-1.5 text-xs rounded-lg border border-gray-300 bg-white text-gray-900"
+                      />
+                    </div>
+                  </div>
+
+                  {rule.key === 'wallet_balance' && (
+                    <div>
+                      <label className="block text-[11px] font-medium text-gray-600 mb-1">Min Wallet Balance (₹)</label>
+                      <input
+                        type="number"
+                        min={1}
+                        value={rule.minWalletAmount ?? 1}
+                        onChange={(e) => handlePromoField(rule.key, 'minWalletAmount', e.target.value)}
+                        className="w-full px-2.5 py-1.5 text-xs rounded-lg border border-gray-300 bg-white text-gray-900"
+                      />
+                    </div>
+                  )}
+
+                  {rule.key === 'coupon_offer' && (
+                    <div>
+                      <label className="block text-[11px] font-medium text-gray-600 mb-1">Coupon Code (optional, auto-picks if blank)</label>
+                      <input
+                        type="text"
+                        placeholder="e.g. WELCOME50"
+                        value={rule.couponCodeOverride || ''}
+                        onChange={(e) => handlePromoField(rule.key, 'couponCodeOverride', e.target.value.toUpperCase())}
+                        className="w-full px-2.5 py-1.5 text-xs rounded-lg border border-gray-300 bg-white text-gray-900 uppercase"
+                      />
+                    </div>
+                  )}
+
+                  {rule.lastRunAt && (
+                    <p className="text-[11px] text-gray-400">
+                      Last sent: {new Date(rule.lastRunAt).toLocaleString('en-IN')} ({rule.lastSentCount || 0} users)
+                    </p>
+                  )}
+                </div>
+
+                <div className="flex items-center gap-2 pt-2 border-t border-gray-200">
+                  <button
+                    type="button"
+                    onClick={() => handleSavePromoRule(rule)}
+                    disabled={savingRuleKey === rule.key}
+                    className="flex-1 px-3 py-1.5 rounded-lg text-xs font-semibold text-white bg-black hover:bg-gray-800 disabled:opacity-50"
+                  >
+                    {savingRuleKey === rule.key ? 'Saving...' : 'Save Rule'}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => handleRunPromoRuleNow(rule)}
+                    disabled={runningRuleKey === rule.key}
+                    className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold text-white bg-green-600 hover:bg-green-700 disabled:opacity-50"
+                  >
+                    <FiSend className="w-3.5 h-3.5" />
+                    {runningRuleKey === rule.key ? 'Sending...' : 'Send Now'}
+                  </button>
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
       </div>
     </div>
   );

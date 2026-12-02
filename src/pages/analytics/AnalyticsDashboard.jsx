@@ -296,7 +296,7 @@ const AnalyticsDashboard = () => {
                   <tbody className="divide-y divide-gray-100">
                     {data.topCategories.map((row) => (
                       <tr key={row.ref}>
-                        <td className="py-2 pr-2 text-gray-800">{row.ref}</td>
+                        <td className="py-2 pr-2 text-gray-800">{row.name}</td>
                         <td className="py-2 text-right font-semibold">{fmt(row.clicks)}</td>
                       </tr>
                     ))}

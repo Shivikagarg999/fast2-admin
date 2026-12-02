@@ -7,6 +7,7 @@ import { PERMISSIONS } from "../../config/permissions";
 import PageHeader from "../../components/ui/PageHeader";
 import StatCard from "../../components/ui/StatCard";
 import Badge from "../../components/ui/Badge";
+import Loader from "../../components/ui/Loader";
 
 const DiscountPage = () => {
   const { hasPermission } = usePermissions();
@@ -620,11 +621,8 @@ const DiscountPage = () => {
 
                 {/* Discounts Grid */}
                 {loading ? (
-                  <div className="text-center py-8">
-                    <div className="flex items-center justify-center">
-                      <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-gold-500"></div>
-                      <span className="ml-2 text-gray-500">Loading discounts...</span>
-                    </div>
+                  <div className="py-8">
+                    <Loader label="Loading discounts..." />
                   </div>
                 ) : currentDiscounts.length === 0 ? (
                   <div className="text-center py-8">

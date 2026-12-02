@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import axios from "axios";
 import { FiPackage, FiMapPin, FiThermometer, FiHash, FiUser, FiCheckCircle, FiArrowLeft } from "react-icons/fi";
 import { useNavigate, useParams } from "react-router-dom";
+import Loader from "../../components/ui/Loader";
 
 const EditWarehouse = () => {
   const [loading, setLoading] = useState(false);
@@ -169,9 +170,7 @@ const EditWarehouse = () => {
 
   if (fetching) {
     return (
-      <div className="bg-gold-50 min-h-screen flex items-center justify-center">
-        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-gold-500"></div>
-      </div>
+      <Loader size="lg" fullPage />
     );
   }
 
