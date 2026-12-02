@@ -400,23 +400,11 @@ const Sidebar = ({ isOpen, onClose, isCollapsed }) => {
         }
 
         .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-          background: rgba(100, 116, 139, 0.35);
+          background: rgba(255, 255, 255, 0.35);
         }
 
         .custom-scrollbar::-webkit-scrollbar-thumb:active {
-          background: rgba(100, 116, 139, 0.5);
-        }
-
-        .sidebar-gradient {
-          background: #f3bf2e;
-        }
-
-        .active-item-glow {
-          box-shadow: 0 4px 12px -2px rgba(0, 0, 0, 0.18), 0 2px 6px -1px rgba(0, 0, 0, 0.1);
-        }
-
-        .hover-glow:hover {
-          box-shadow: 0 2px 8px -2px rgba(0, 0, 0, 0.08);
+          background: rgba(255, 255, 255, 0.5);
         }
 
         .text-2xs {
@@ -428,7 +416,7 @@ const Sidebar = ({ isOpen, onClose, isCollapsed }) => {
       {/* Mobile backdrop — dims the page and lets you tap outside to close */}
       {isOpen && (
         <div
-          className="fixed inset-0 bg-black/50 z-40 lg:hidden"
+          className="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-40 lg:hidden"
           onClick={onClose}
           aria-hidden="true"
         />
@@ -437,8 +425,8 @@ const Sidebar = ({ isOpen, onClose, isCollapsed }) => {
       {/* Sidebar */}
       <aside
         className={`
-          fixed top-0 left-0 h-full z-50
-          sidebar-gradient
+          fixed top-0 left-0 h-full z-50 select-none text-black dark:text-white
+          bg-[#f3bf2e] dark:bg-gradient-to-b dark:from-[#0F1A1C] dark:via-[#0E1719] dark:to-[#0C1416] dark:border-r dark:border-white/5
           shadow-lg shadow-black/10
           transition-all duration-300 ease-in-out
           w-[85vw] max-w-64
@@ -448,67 +436,72 @@ const Sidebar = ({ isOpen, onClose, isCollapsed }) => {
         `}
       >
         <div className="flex flex-col h-full">
-          {/* Header with Logo */}
-          <div className="p-4">
+          {/* Header with Logo (no background box) */}
+          <div className="flex items-center justify-between gap-2 px-5 py-3.5 border-b border-black/10 dark:border-white/10">
             {!isCollapsed ? (
               <>
                 <Link
                   to="/dashboard"
-                  className="flex items-center justify-center"
+                  className="flex items-center gap-2.5 min-w-0"
                   onClick={handleLinkClick}
                 >
                   <img
                     src={Logo}
                     alt="GMKart Admin"
-                    height={28}
-                    width={110}
-                    className="object-contain transition-all duration-300 hover:scale-105"
+                    className="h-8 w-auto object-contain"
                   />
                 </Link>
-                <div className="mt-3 hidden lg:flex items-center justify-center space-x-2">
-                  <div className="w-1.5 h-1.5 rounded-full bg-emerald-600 animate-pulse"></div>
-                  <span className="text-2xs font-semibold text-black/70">System Active</span>
-                </div>
+                <span className="px-2 py-0.5 rounded-full bg-black/10 dark:bg-white/15 text-[9px] font-bold tracking-widest uppercase text-black/80 dark:text-white/90 shrink-0">
+                  Admin
+                </span>
               </>
             ) : (
-              <Link to="/dashboard" className="flex items-center justify-center py-1" onClick={handleLinkClick}>
-                <div className="bg-white rounded-xl p-2 shadow-sm">
-                  <FiHome className="w-5 h-5 text-black" />
+              <Link to="/dashboard" className="flex items-center justify-center w-full py-0.5" onClick={handleLinkClick}>
+                <div className="bg-black text-white dark:bg-gold-500 dark:text-black rounded-xl p-2 shadow-sm">
+                  <FiHome className="w-4 h-4" />
                 </div>
               </Link>
             )}
           </div>
 
           {/* Navigation */}
-          <nav className="flex-1 overflow-y-auto custom-scrollbar py-4 px-3 space-y-1">
+          <nav className="flex-1 min-h-0 overflow-y-auto custom-scrollbar py-3 px-3 space-y-1">
             {menuCategories.map((category) => {
               const isCategoryActive = category.items.some(item => pathname.startsWith(item.path));
               const isExpanded = expandedCategories.has(category.name);
               const showItems = isCollapsed || isExpanded;
 
               return (
-                <div key={category.name} className="space-y-1.5 mb-2">
+                <div key={category.name} className="space-y-0.5 mb-1.5">
                   {/* Category Header — click to expand/collapse its items */}
                   {!isCollapsed && (
                     <button
                       type="button"
                       onClick={() => toggleCategory(category.name)}
-                      className="w-full px-3 py-1.5 flex items-center group focus:outline-none"
+                      aria-expanded={isExpanded}
+                      className={`w-full flex items-center justify-between px-3 py-1.5 rounded-xl text-[13px] transition-colors ${
+                        isCategoryActive && !isExpanded
+                          ? 'font-semibold text-black bg-white/60 dark:text-white dark:bg-white/[0.08]'
+                          : 'font-medium text-black/80 hover:text-black hover:bg-white/30 dark:text-white/85 dark:hover:text-white dark:hover:bg-white/10'
+                      }`}
                     >
-                      <div className="mr-1.5 text-black/50">{category.icon}</div>
-                      <h3 className="text-2xs font-bold text-black/50 uppercase tracking-widest truncate">
-                        {category.name}
-                      </h3>
-                      {isCategoryActive && (
-                        <div className="ml-2 w-1 h-3 bg-black rounded-full flex-shrink-0"></div>
-                      )}
-                      <span
-                        className={`ml-auto flex-shrink-0 text-black/40 transition-transform duration-200 ${
+                      <span className="flex items-center gap-2.5 min-w-0">
+                        <span
+                          className={`w-6 h-6 shrink-0 rounded-lg flex items-center justify-center ${
+                            isCategoryActive && !isExpanded
+                              ? 'bg-black text-white dark:bg-gold-500 dark:text-black'
+                              : 'bg-black/10 text-black dark:bg-white/10 dark:text-white'
+                          }`}
+                        >
+                          {category.icon}
+                        </span>
+                        <span className="truncate">{category.name}</span>
+                      </span>
+                      <FiChevronDown
+                        className={`w-4 h-4 shrink-0 transition-transform duration-200 ${
                           isExpanded ? 'rotate-180' : 'rotate-0'
                         }`}
-                      >
-                        <FiChevronDown className="w-3.5 h-3.5" />
-                      </span>
+                      />
                     </button>
                   )}
 
@@ -519,7 +512,7 @@ const Sidebar = ({ isOpen, onClose, isCollapsed }) => {
                       ${showItems ? 'max-h-[600px] opacity-100' : 'max-h-0 opacity-0'}
                     `}
                   >
-                    <div className="space-y-0.5">
+                    <div className={!isCollapsed ? "ml-5 mt-0.5 pl-2.5 space-y-0.5 border-l border-black/15 dark:border-white/20" : "space-y-1"}>
                       {category.items.map((item) => {
                         const [itemBase, itemQuery] = item.path.split('?');
                         const isActive = itemQuery
@@ -532,28 +525,24 @@ const Sidebar = ({ isOpen, onClose, isCollapsed }) => {
                             onClick={handleLinkClick}
                             title={isCollapsed ? item.name : undefined}
                             className={`
-                              flex items-center ${isCollapsed ? 'justify-center px-2' : 'px-3'} py-2.5 rounded-lg text-sm font-medium
-                              transition-all duration-200
-                              border border-transparent
+                              w-full flex items-center ${isCollapsed ? 'justify-center px-2 py-2' : 'gap-2.5 px-2.5 py-1.5'} rounded-xl text-[13px]
+                              transition-colors duration-150
                               ${isActive
-                                ? "bg-white text-black border-white active-item-glow"
-                                : "text-black/75 hover:bg-white/40 hover:text-black hover-glow hover:border-white/50"
+                                ? "font-semibold text-black bg-white shadow-sm dark:text-white dark:bg-white/[0.1]"
+                                : "font-medium text-black/75 hover:text-black hover:bg-white/40 dark:text-white/80 dark:hover:text-white dark:hover:bg-white/10"
                               }
-                              focus:outline-none focus:ring-1 focus:ring-black/20
-                              active:scale-[0.98]
-                              group
                             `}
                           >
-                            <span className={`
-                              ${isCollapsed ? '' : 'mr-2.5'} flex-shrink-0 transition-colors duration-200
-                              ${isActive ? "text-black" : "text-black/60 group-hover:text-black"}
-                            `}>
+                            <span
+                              className={`w-6 h-6 shrink-0 rounded-lg flex items-center justify-center transition-colors ${
+                                isActive
+                                  ? 'bg-black text-white dark:bg-gold-500 dark:text-black shadow-sm'
+                                  : 'bg-black/10 text-black/80 dark:bg-white/10 dark:text-white/90'
+                              }`}
+                            >
                               {item.icon}
                             </span>
-                            {!isCollapsed && <span className="truncate text-sm">{item.name}</span>}
-                            {!isCollapsed && isActive && (
-                              <div className="ml-auto w-1.5 h-1.5 rounded-full bg-gold-500 animate-pulse flex-shrink-0"></div>
-                            )}
+                            {!isCollapsed && <span className="truncate">{item.name}</span>}
                           </Link>
                         );
                       })}
@@ -565,27 +554,24 @@ const Sidebar = ({ isOpen, onClose, isCollapsed }) => {
           </nav>
 
           {/* Bottom section */}
-          <div className="p-4 border-t border-black/10">
+          <div className="p-3.5 border-t border-black/10 dark:border-white/15">
             <button
               onClick={() => {
                 handleLogout();
                 handleLinkClick();
               }}
               title={isCollapsed ? 'Logout' : undefined}
-              className={`w-full flex items-center ${isCollapsed ? 'justify-center px-2' : 'justify-center px-3'} py-2.5 rounded-full text-sm font-semibold
-                bg-black text-white hover:bg-gray-900
-                transition-all duration-200
-                focus:outline-none focus:ring-1 focus:ring-black/30
-                active:scale-[0.98]
-                group`}
+              className={`w-full flex items-center ${isCollapsed ? 'justify-center px-2' : 'justify-center px-3'} py-2 rounded-xl text-xs font-semibold
+                bg-black hover:bg-gray-900 text-white
+                transition-all duration-150 active:scale-[0.98] group`}
             >
-              <FiLogOut className={`${isCollapsed ? '' : 'mr-2.5'} flex-shrink-0 transition-transform duration-200 group-hover:-translate-x-0.5`} />
-              {!isCollapsed && <span>Log out</span>}
+              <FiLogOut className={`${isCollapsed ? '' : 'mr-2'} w-4 h-4 shrink-0`} />
+              {!isCollapsed && <span>Sign Out</span>}
             </button>
 
             {!isCollapsed && (
-              <div className="mt-3 text-center">
-                <p className="text-2xs font-medium text-black/40">v2.1.0 · © {new Date().getFullYear()}</p>
+              <div className="mt-2.5 text-center">
+                <p className="text-2xs font-medium text-black/50 dark:text-white/50">GMKart Admin · © {new Date().getFullYear()}</p>
               </div>
             )}
           </div>

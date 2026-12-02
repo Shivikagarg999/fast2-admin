@@ -1,10 +1,10 @@
 const Card = ({ children, className = "", padded = true, solid = false }) => (
   <div
-    className={`rounded-2xl border ${
+    className={`rounded-2xl border transition-shadow ${
       solid
         ? "bg-gold-400 border-gold-400 text-black"
-        : "bg-white border-gray-100 text-gray-900"
-    } shadow-sm shadow-black/5 ${padded ? "p-6" : ""} ${className}`}
+        : "glass text-slate-900 dark:text-slate-100"
+    } ${padded ? "p-6" : ""} ${className}`}
   >
     {children}
   </div>

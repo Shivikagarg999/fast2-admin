@@ -3,7 +3,7 @@ import { FiX } from "react-icons/fi";
 export const modalOverlayStyle = {
   position: "fixed",
   inset: 0,
-  backgroundColor: "rgba(15, 23, 42, 0.45)",
+  backgroundColor: "rgba(15, 23, 42, 0.55)",
   backdropFilter: "blur(6px)",
   WebkitBackdropFilter: "blur(6px)",
   display: "flex",
@@ -17,9 +17,10 @@ const Modal = ({ title, onClose, children, maxWidth = "720px" }) => (
   <div style={modalOverlayStyle} onClick={onClose}>
     <div
       onClick={(e) => e.stopPropagation()}
+      className="glass-strong fade-up"
       style={{
-        backgroundColor: "#ffffff",
-        borderRadius: "20px",
+        backgroundColor: "var(--panel, #ffffff)",
+        borderRadius: "24px",
         boxShadow: "0 20px 50px rgba(0, 0, 0, 0.25)",
         width: "100%",
         maxWidth,
@@ -29,18 +30,27 @@ const Modal = ({ title, onClose, children, maxWidth = "720px" }) => (
         overflow: "hidden",
       }}
     >
-      <div style={{
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "space-between",
-        padding: "18px 24px",
-        borderBottom: "1px solid #f3f4f6",
-      }}>
-        <h2 style={{ fontSize: "18px", fontWeight: "700", color: "#111827", margin: 0 }}>{title}</h2>
+      <div
+        style={{
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "space-between",
+          padding: "18px 24px",
+          borderBottom: "1px solid var(--line, rgba(15, 23, 42, 0.08))",
+        }}
+      >
+        <h2 style={{ fontSize: "17px", fontWeight: "700", margin: 0 }}>{title}</h2>
         <button
           onClick={onClose}
           aria-label="Close"
-          style={{ background: "#f9fafb", border: "none", borderRadius: "9999px", cursor: "pointer", color: "#6b7280", padding: "6px" }}
+          style={{
+            background: "var(--field, #f6f9f9)",
+            border: "none",
+            borderRadius: "10px",
+            cursor: "pointer",
+            color: "#64748b",
+            padding: "6px",
+          }}
         >
           <FiX style={{ width: "18px", height: "18px" }} />
         </button>

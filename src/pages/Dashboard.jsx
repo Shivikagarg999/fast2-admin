@@ -267,30 +267,32 @@ const DashboardLayout = () => {
 
   const StatCard = ({ title, value, icon: Icon, color, subtitle, onClick, percentageChange, highlight }) => (
     <div
-      className={`rounded-2xl p-6 shadow-sm shadow-black/5 border transition-all hover:shadow-md ${
-        highlight ? 'bg-gold-400 border-gold-400' : 'bg-white border-gray-100'
+      className={`rounded-2xl p-6 transition-all ${
+        highlight
+          ? 'bg-gold-400 border border-gold-400 text-black shadow-sm lift'
+          : 'glass lift'
       }`}
       style={onClick ? { cursor: 'pointer' } : {}}
       onClick={onClick}
     >
       <div className="flex items-center justify-between">
         <div className="flex-1">
-          <p className={`text-sm font-medium ${highlight ? 'text-black/70' : 'text-gray-600'}`}>{title}</p>
-          <p className={`text-2xl font-bold mt-1 ${highlight ? 'text-black' : 'text-gray-900'}`}>
+          <p className={`text-xs font-bold uppercase tracking-wider ${highlight ? 'text-black/70' : 'text-slate-500 dark:text-slate-400'}`}>{title}</p>
+          <p className={`font-display text-2xl font-bold tracking-tight mt-1.5 ${highlight ? 'text-black' : 'text-slate-900 dark:text-white'}`}>
             {title.includes('Revenue') || title.includes('Order Value') || title.includes('Commission') ? formatCurrency(value) : formatNumber(value)}
           </p>
           {subtitle && (
-            <p className={`text-xs mt-1 ${highlight ? 'text-black/60' : 'text-gray-500'}`}>{subtitle}</p>
+            <p className={`text-xs mt-1 ${highlight ? 'text-black/60' : 'text-slate-500 dark:text-slate-400'}`}>{subtitle}</p>
           )}
           {percentageChange !== undefined && (
-            <div className={`flex items-center mt-2 text-sm ${percentageChange >= 0 ? (highlight ? 'text-black/80' : 'text-emerald-600') : 'text-red-600'}`}>
+            <div className={`flex items-center mt-2 text-xs font-semibold ${percentageChange >= 0 ? (highlight ? 'text-black/80' : 'text-emerald-600 dark:text-emerald-400') : 'text-rose-500'}`}>
               {percentageChange >= 0 ? <FiTrendingUp className="mr-1" /> : <FiTrendingDown className="mr-1" />}
               {Math.abs(percentageChange)}%
             </div>
           )}
         </div>
-        <div className={`p-3 rounded-full ${highlight ? 'bg-black/10' : ''}`} style={highlight ? {} : { backgroundColor: `${color}20` }}>
-          <Icon className="w-6 h-6" style={{ color: highlight ? '#000' : color }} />
+        <div className={`w-11 h-11 rounded-2xl flex items-center justify-center ${highlight ? 'bg-black/10 text-black' : 'bg-gold-100 dark:bg-gold-900/30 text-gold-700 dark:text-gold-300'}`}>
+          <Icon className="w-5 h-5" />
         </div>
       </div>
     </div>
@@ -321,13 +323,14 @@ const DashboardLayout = () => {
         <div className="h-72">
           <ResponsiveContainer width="100%" height="100%">
             <LineChart data={chartData}>
-              <CartesianGrid strokeDasharray="3 3" stroke="#374151" />
-              <XAxis dataKey="name" stroke="#9CA3AF" />
-              <YAxis stroke="#9CA3AF" />
+              <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" />
+              <XAxis dataKey="name" stroke="#94A3B8" />
+              <YAxis stroke="#94A3B8" />
               <Tooltip
                 contentStyle={{
-                  backgroundColor: darkMode ? '#1F2937' : '#FFFFFF',
-                  borderColor: darkMode ? '#374151' : '#E5E7EB'
+                  backgroundColor: darkMode ? '#111A1C' : '#FFFFFF',
+                  borderColor: darkMode ? '#1E293B' : '#E2E8F0',
+                  borderRadius: '12px'
                 }}
                 formatter={(value) => [formatCurrency(value), '']}
               />
@@ -336,17 +339,17 @@ const DashboardLayout = () => {
                 type="monotone"
                 dataKey="revenue"
                 stroke="#d9a61a"
-                strokeWidth={2}
+                strokeWidth={2.5}
                 dot={{ fill: '#d9a61a', strokeWidth: 2 }}
-                activeDot={{ r: 8 }}
+                activeDot={{ r: 7 }}
               />
               <Line
                 type="monotone"
                 dataKey="orders"
                 stroke="#111827"
-                strokeWidth={2}
+                strokeWidth={2.5}
                 dot={{ fill: '#111827', strokeWidth: 2 }}
-                activeDot={{ r: 8 }}
+                activeDot={{ r: 7 }}
               />
             </LineChart>
           </ResponsiveContainer>
@@ -357,8 +360,8 @@ const DashboardLayout = () => {
 
   const RevenueBreakdownChart = () => {
     const data = [
-      { name: 'Platform', value: stats.breakdown.platformEarnings.total, color: '#f3bf2e' },
-      { name: 'Seller Payout', value: stats.breakdown.sellerPayout.netAmount, color: '#b3860f' },
+      { name: 'Platform', value: stats.breakdown.platformEarnings.total, color: '#0F766E' },
+      { name: 'Seller Payout', value: stats.breakdown.sellerPayout.netAmount, color: '#0F766E' },
       { name: 'Promotor Comm', value: stats.breakdown.promotorCommission, color: '#111827' }
     ];
 
@@ -415,7 +418,7 @@ const DashboardLayout = () => {
                 }}
               />
               <Legend />
-              <Bar dataKey="revenue" name="Revenue" fill="#f3bf2e" radius={[4, 4, 0, 0]} />
+              <Bar dataKey="revenue" name="Revenue" fill="#0F766E" radius={[4, 4, 0, 0]} />
               <Bar dataKey="orders" name="Orders" fill="#111827" radius={[4, 4, 0, 0]} />
             </BarChart>
           </ResponsiveContainer>
@@ -426,8 +429,8 @@ const DashboardLayout = () => {
 
   const PaymentMethodsChart = () => {
     const data = [
-      { name: 'Wallet', value: stats.breakdown.paymentMethods.wallet, color: '#f7cd4c' },
-      { name: 'COD', value: stats.breakdown.paymentMethods.cod, color: '#d9a61a' },
+      { name: 'Wallet', value: stats.breakdown.paymentMethods.wallet, color: '#2dd4bf' },
+      { name: 'COD', value: stats.breakdown.paymentMethods.cod, color: '#0D9488' },
       { name: 'Online', value: stats.breakdown.paymentMethods.online, color: '#111827' }
     ];
 
@@ -522,30 +525,33 @@ const DashboardLayout = () => {
   const statusColors = {
     accepted: 'bg-gold-100 text-gold-800',
     'picked-up': 'bg-gold-400 text-black',
-    delivered: 'bg-black text-white',
+    delivered: 'bg-[#0F766E] text-white',
   };
 
   const LiveOrdersCard = () => {
     const activeList = liveTab === 'ongoing' ? liveOrders.ongoing : liveOrders.completedToday;
     return (
-      <div className="bg-white rounded-2xl shadow-sm shadow-black/5 border border-gray-100 mb-6">
-        <div className="flex items-center justify-between p-6 pb-0">
+      <div className="glass rounded-2xl mb-6">
+        <div className="flex items-center justify-between p-6 pb-0 flex-wrap gap-3">
           <div className="flex items-center gap-2">
-            <FiTruck className="w-5 h-5 text-gray-700" />
-            <h2 className="text-lg font-semibold text-gray-900 dark:text-white">Live Orders</h2>
+            <span className="w-1 h-4 rounded-full bg-gold-500" />
+            <FiTruck className="w-4 h-4 text-gold-700 dark:text-gold-400" />
+            <h2 className="font-display text-base font-bold tracking-tight text-slate-900 dark:text-white">Live Orders</h2>
           </div>
-          <div className="flex rounded-full overflow-hidden border border-gray-200 dark:border-gray-700 text-sm">
+          <div className="flex rounded-xl overflow-hidden border border-gray-200 dark:border-white/10 p-0.5 bg-[var(--field)] text-xs">
             <button
               onClick={() => setLiveTab('ongoing')}
-              className="px-4 py-1.5 font-semibold transition-colors"
-              style={liveTab === 'ongoing' ? { backgroundColor: '#f3bf2e', color: 'black' } : { color: '#4B5563' }}
+              className={`px-3.5 py-1.5 rounded-lg font-semibold transition-colors ${
+                liveTab === 'ongoing' ? 'bg-gold-500 text-black shadow-sm' : 'text-slate-600 dark:text-slate-300'
+              }`}
             >
               Ongoing ({liveOrders.ongoing.length})
             </button>
             <button
               onClick={() => setLiveTab('completed')}
-              className="px-4 py-1.5 font-semibold transition-colors"
-              style={liveTab === 'completed' ? { backgroundColor: '#111827', color: 'white' } : { color: '#4B5563' }}
+              className={`px-3.5 py-1.5 rounded-lg font-semibold transition-colors ${
+                liveTab === 'completed' ? 'bg-black text-white shadow-sm' : 'text-slate-600 dark:text-slate-300'
+              }`}
             >
               Completed Today ({liveOrders.completedToday.length})
             </button>
@@ -635,7 +641,7 @@ const DashboardLayout = () => {
   );
 
   return (
-    <div className="min-h-screen w-[100vw] bg-gold-50 dark:bg-gray-900">
+    <div className="min-h-screen w-full bg-[var(--page)] text-slate-800 dark:text-slate-100">
       <Sidebar
         isOpen={isSidebarOpen}
         onClose={() => setIsSidebarOpen(false)}
@@ -653,37 +659,31 @@ const DashboardLayout = () => {
           onToggleCollapse={() => setIsSidebarCollapsed(!isSidebarCollapsed)}
         />
 
-        <main className="flex-1 p-6">
+        <main className="flex-1 bg-[var(--page)]">
           {isDashboard ? (
-            <div className="mb-8">
+            <div className="p-5 lg:p-7 mb-8">
               <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between mb-6 gap-4">
                 <div>
-                  <h1 className="text-2xl font-bold text-gray-900 dark:text-white">Dashboard Overview</h1>
-                  <p className="text-sm text-gray-600 dark:text-gray-400 mt-1">
+                  <h1 className="font-display text-2xl font-bold tracking-tight text-slate-900 dark:text-white flex items-center gap-2.5">
+                    <span className="w-1.5 h-6 rounded-full bg-gold-500" />
+                    <span>Dashboard Overview</span>
+                  </h1>
+                  <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 ml-4">
                     Monitor your sales, orders, and business performance
                   </p>
                 </div>
-                <div className="flex items-center gap-3">
-                  <div className="flex items-center gap-2 bg-white rounded-full p-1 border border-gray-100">
-                    <FiFilter className="w-4 h-4 text-gray-500 dark:text-gray-400 ml-2" />
+                <div className="flex items-center gap-3 flex-wrap">
+                  <div className="glass flex items-center gap-1 rounded-xl p-1">
+                    <FiFilter className="w-3.5 h-3.5 text-gold-700 dark:text-gold-400 ml-2 mr-1" />
                     {periodOptions.map(option => (
                       <button
                         key={option.value}
                         onClick={() => setSelectedPeriod(option.value)}
-                        style={{
-                          padding: '0.375rem 0.75rem',
-                          borderRadius: '9999px',
-                          fontSize: '0.875rem',
-                          fontWeight: '600',
-                          transition: 'all 0.2s',
-                          ...(selectedPeriod === option.value
-                            ? { backgroundColor: '#111827', color: 'white' }
-                            : {
-                              color: darkMode ? '#9CA3AF' : '#4B5563',
-                              backgroundColor: 'transparent'
-                            })
-                        }}
-                        className="hover:opacity-90"
+                        className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
+                          selectedPeriod === option.value
+                            ? 'bg-black text-white shadow-sm'
+                            : 'text-slate-600 dark:text-slate-300 hover:bg-gold-50 dark:hover:bg-white/5'
+                        }`}
                       >
                         {option.label}
                       </button>
@@ -691,24 +691,10 @@ const DashboardLayout = () => {
                   </div>
                   <button
                     onClick={refreshData}
-                    style={{
-                      display: 'flex',
-                      alignItems: 'center',
-                      gap: '0.5rem',
-                      padding: '0.5rem 1.25rem',
-                      backgroundColor: '#f3bf2e',
-                      color: '#000000',
-                      fontWeight: '600',
-                      borderRadius: '9999px',
-                      border: 'none',
-                      cursor: refreshing ? 'not-allowed' : 'pointer',
-                      opacity: refreshing ? 0.7 : 1,
-                      transition: 'all 0.2s'
-                    }}
                     disabled={refreshing}
-                    className="hover:opacity-90"
+                    className="neon-btn inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold disabled:opacity-60"
                   >
-                    <FiRefreshCw className={`w-4 h-4 ${refreshing ? 'animate-spin' : ''}`} />
+                    <FiRefreshCw className={`w-3.5 h-3.5 ${refreshing ? 'animate-spin' : ''}`} />
                     {refreshing ? 'Refreshing...' : 'Refresh'}
                   </button>
                 </div>
@@ -749,7 +735,7 @@ const DashboardLayout = () => {
                       value={stats.averageOrderValue}
                       icon={FiTrendingUp}
                       percentageChange={0}
-                      color="#d9a61a"
+                      color="#0D9488"
                     />
                     <StatCard
                       title="Orders Today"
@@ -766,7 +752,7 @@ const DashboardLayout = () => {
                       title="Total Products"
                       value={stats.totals.products}
                       icon={FiPackage}
-                      color="#d9a61a"
+                      color="#0D9488"
                       subtitle="Active products"
                     />
                     <StatCard
@@ -780,7 +766,7 @@ const DashboardLayout = () => {
                       title="Active Promotors"
                       value={stats.totals.promotors}
                       icon={FiStar}
-                      color="#d9a61a"
+                      color="#0D9488"
                       subtitle="Active promotors"
                     />
                   </div>
@@ -813,19 +799,19 @@ const DashboardLayout = () => {
                       <div className="space-y-3">
                         <div className="flex justify-between items-center p-2 hover:bg-gray-50 dark:hover:bg-gray-700 rounded">
                           <div className="flex items-center">
-                            <div className="w-3 h-3 rounded-full mr-2" style={{ backgroundColor: '#f7cd4c' }}></div>
+                            <div className="w-3 h-3 rounded-full mr-2" style={{ backgroundColor: '#2dd4bf' }}></div>
                             <span className="text-sm">Wallet</span>
                           </div>
-                          <span className="font-medium" style={{ color: '#b3860f' }}>
+                          <span className="font-medium" style={{ color: '#0F766E' }}>
                             {formatCurrency(stats.breakdown.paymentMethods.wallet)}
                           </span>
                         </div>
                         <div className="flex justify-between items-center p-2 hover:bg-gray-50 dark:hover:bg-gray-700 rounded">
                           <div className="flex items-center">
-                            <div className="w-3 h-3 rounded-full mr-2" style={{ backgroundColor: '#d9a61a' }}></div>
+                            <div className="w-3 h-3 rounded-full mr-2" style={{ backgroundColor: '#0D9488' }}></div>
                             <span className="text-sm">Cash on Delivery</span>
                           </div>
-                          <span className="font-medium" style={{ color: '#b3860f' }}>
+                          <span className="font-medium" style={{ color: '#0F766E' }}>
                             {formatCurrency(stats.breakdown.paymentMethods.cod)}
                           </span>
                         </div>
@@ -846,19 +832,19 @@ const DashboardLayout = () => {
                       <div className="space-y-3">
                         <div className="flex justify-between items-center p-2 hover:bg-gray-50 dark:hover:bg-gray-700 rounded">
                           <div className="flex items-center">
-                            <div className="w-3 h-3 rounded-full mr-2" style={{ backgroundColor: '#f3bf2e' }}></div>
+                            <div className="w-3 h-3 rounded-full mr-2" style={{ backgroundColor: '#0F766E' }}></div>
                             <span className="text-sm">Service Fee (10%)</span>
                           </div>
-                          <span className="font-medium" style={{ color: '#b3860f' }}>
+                          <span className="font-medium" style={{ color: '#0F766E' }}>
                             {formatCurrency(stats.breakdown.platformEarnings.serviceFee)}
                           </span>
                         </div>
                         <div className="flex justify-between items-center p-2 hover:bg-gray-50 dark:hover:bg-gray-700 rounded">
                           <div className="flex items-center">
-                            <div className="w-3 h-3 rounded-full mr-2" style={{ backgroundColor: '#d9a61a' }}></div>
+                            <div className="w-3 h-3 rounded-full mr-2" style={{ backgroundColor: '#0D9488' }}></div>
                             <span className="text-sm">GST Collection (18%)</span>
                           </div>
-                          <span className="font-medium" style={{ color: '#b3860f' }}>
+                          <span className="font-medium" style={{ color: '#0F766E' }}>
                             {formatCurrency(stats.breakdown.platformEarnings.gstCollection)}
                           </span>
                         </div>

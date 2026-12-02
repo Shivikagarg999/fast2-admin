@@ -1,8 +1,8 @@
 const variants = {
   primary: { backgroundColor: "#f3bf2e", color: "#111827", borderColor: "#f3bf2e" },
-  secondary: { backgroundColor: "#ffffff", color: "#374151", borderColor: "#e5e7eb" },
+  secondary: { backgroundColor: "var(--panel, #ffffff)", color: "#374151", borderColor: "rgba(15, 23, 42, 0.12)" },
   dark: { backgroundColor: "#111827", color: "#ffffff", borderColor: "#111827" },
-  danger: { backgroundColor: "#ffffff", color: "#dc2626", borderColor: "#fca5a5" },
+  danger: { backgroundColor: "var(--panel, #ffffff)", color: "#dc2626", borderColor: "#fca5a5" },
 };
 
 const sizes = {
@@ -18,7 +18,7 @@ const Button = ({ variant = "secondary", size = "md", icon: Icon, children, styl
       alignItems: "center",
       justifyContent: "center",
       gap: "6px",
-      borderRadius: "9999px",
+      borderRadius: "12px",
       fontWeight: "600",
       border: "1px solid transparent",
       whiteSpace: "nowrap",

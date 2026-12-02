@@ -5,7 +5,6 @@ import {
   FiChevronLeft,
   FiChevronRight,
   FiLogOut,
-  FiUser,
   FiMenu,
   FiSettings,
   FiBell,
@@ -16,15 +15,22 @@ import {
   FiMoon,
   FiShoppingCart,
   FiPackage,
-  FiRefreshCw
+  FiRefreshCw,
 } from "react-icons/fi";
 import { motion, AnimatePresence } from "framer-motion";
 
-export default function Header({ toggleSidebar, darkMode, toggleTheme, isSidebarCollapsed, onToggleCollapse }) {
+export default function Header({
+  toggleSidebar,
+  darkMode,
+  toggleTheme,
+  isSidebarCollapsed,
+  onToggleCollapse,
+}) {
   const [isOpen, setIsOpen] = useState(false);
   const [notificationsOpen, setNotificationsOpen] = useState(false);
   const [adminData, setAdminData] = useState({
     name: "Admin",
+    email: "",
   });
 
   const [freshOrders, setFreshOrders] = useState([]);
@@ -41,7 +47,7 @@ export default function Header({ toggleSidebar, darkMode, toggleTheme, isSidebar
         const parsed = JSON.parse(adminInfo);
         setAdminData({
           name: parsed.name || "Admin",
-          email: parsed.email || "admin@example.com"
+          email: parsed.email || "admin@gmkart.com",
         });
       } catch (e) {
         console.error("Error parsing adminData:", e);
@@ -49,9 +55,7 @@ export default function Header({ toggleSidebar, darkMode, toggleTheme, isSidebar
     }
 
     fetchFreshOrders();
-
     const interval = setInterval(fetchFreshOrders, 120000);
-
     return () => clearInterval(interval);
   }, []);
 
@@ -59,93 +63,81 @@ export default function Header({ toggleSidebar, darkMode, toggleTheme, isSidebar
     try {
       setLoading(true);
       setError(null);
-      console.log('Fetching fresh orders from API...');
 
-      const response = await fetch(`${(import.meta.env.DEV ? import.meta.env.VITE_BASE_URL : null) || 'https://admin.gmkart.com/proxy'}/api/admin/orders/admin/fresh-orders`);
-
-      console.log('API Response status:', response.status);
+      const response = await fetch(
+        `${(import.meta.env.DEV ? import.meta.env.VITE_BASE_URL : null) || "https://admin.gmkart.com/proxy"}/api/admin/orders/admin/fresh-orders`
+      );
 
       if (!response.ok) {
         throw new Error(`HTTP error! status: ${response.status}`);
       }
 
       const data = await response.json();
-      console.log('API Response data:', data);
-
       const orders = data.orders || [];
-      console.log('Orders found:', orders.length);
 
-      // Transform orders into notifications
-      const orderNotifications = orders.map(order => ({
+      const orderNotifications = orders.map((order) => ({
         id: order._id,
         type: getNotificationType(order.status),
-        text: `New Order #${order.orderId || 'N/A'}`,
-        details: `${order.user?.phone || 'Customer'} - ₹${order.total?.toLocaleString() || '0'}`,
+        text: `New Order #${order.orderId || "N/A"}`,
+        details: `${order.user?.phone || "Customer"} - ₹${order.total?.toLocaleString() || "0"}`,
         time: getTimeAgo(order.createdAt),
         read: false,
-        orderData: order
+        orderData: order,
       }));
 
-      console.log('Transformed notifications:', orderNotifications);
       setFreshOrders(orderNotifications);
-
-    } catch (error) {
-      console.error('Error fetching fresh orders:', error);
-      setError(error.message);
-      // Fallback to sample data for testing
+    } catch (err) {
+      console.error("Error fetching fresh orders:", err);
+      setError(err.message);
       setFreshOrders(getSampleOrders());
     } finally {
       setLoading(false);
     }
   };
 
-  // Sample data for testing when API fails
-  const getSampleOrders = () => {
-    return [
-      {
-        id: 'sample-1',
-        type: 'new',
-        text: 'New Order #A1B2C3D4',
-        details: 'Customer - ₹1,599',
-        time: '5 mins ago',
-        read: false
-      },
-      {
-        id: 'sample-2',
-        type: 'confirmed',
-        text: 'New Order #E5F6G7H8',
-        details: 'Customer - ₹2,499',
-        time: '15 mins ago',
-        read: false
-      }
-    ];
-  };
+  const getSampleOrders = () => [
+    {
+      id: "sample-1",
+      type: "new",
+      text: "New Order #A1B2C3D4",
+      details: "Customer - ₹1,599",
+      time: "5 mins ago",
+      read: false,
+    },
+    {
+      id: "sample-2",
+      type: "confirmed",
+      text: "New Order #E5F6G7H8",
+      details: "Customer - ₹2,499",
+      time: "15 mins ago",
+      read: false,
+    },
+  ];
 
   const getNotificationType = (status) => {
     switch (status) {
-      case 'pending':
-        return 'new';
-      case 'confirmed':
-        return 'confirmed';
-      case 'processing':
-        return 'processing';
-      case 'shipped':
-        return 'shipped';
-      case 'delivered':
-        return 'delivered';
+      case "pending":
+        return "new";
+      case "confirmed":
+        return "confirmed";
+      case "processing":
+        return "processing";
+      case "shipped":
+        return "shipped";
+      case "delivered":
+        return "delivered";
       default:
-        return 'new';
+        return "new";
     }
   };
 
   const getTimeAgo = (dateString) => {
-    if (!dateString) return 'Recently';
-
+    if (!dateString) return "Recently";
     const now = new Date();
     const orderDate = new Date(dateString);
     const diffInMinutes = Math.floor((now - orderDate) / (1000 * 60));
 
-    if (diffInMinutes < 1) return 'Just now';
+    if (diffInMinutes < 1) return "Just now";
     if (diffInMinutes < 60) return `${diffInMinutes} min ago`;
     if (diffInMinutes < 1440) return `${Math.floor(diffInMinutes / 60)} hours ago`;
     return `${Math.floor(diffInMinutes / 1440)} days ago`;
@@ -183,302 +175,295 @@ export default function Header({ toggleSidebar, darkMode, toggleTheme, isSidebar
   const getIconForType = (type) => {
     switch (type) {
       case "new":
-        return <FiShoppingCart className="text-blue-500 dark:text-blue-400" />;
+        return <FiShoppingCart className="text-teal-600 dark:text-teal-400" />;
       case "confirmed":
-        return <FiCheckCircle className="text-green-500 dark:text-green-400" />;
+        return <FiCheckCircle className="text-emerald-500 dark:text-emerald-400" />;
       case "processing":
         return <FiPackage className="text-purple-500 dark:text-purple-400" />;
       case "shipped":
-        return <FiClock className="text-orange-500 dark:text-orange-400" />;
+        return <FiClock className="text-amber-500 dark:text-amber-400" />;
       case "delivered":
-        return <FiCheckCircle className="text-green-500 dark:text-green-400" />;
+        return <FiCheckCircle className="text-emerald-500 dark:text-emerald-400" />;
       default:
-        return <FiBell className="text-blue-500 dark:text-blue-400" />;
+        return <FiBell className="text-teal-600 dark:text-teal-400" />;
     }
   };
 
   const getStatusColor = (type) => {
     switch (type) {
       case "new":
-        return "bg-blue-50 dark:bg-blue-900/10 border-l-4 border-l-blue-500";
+        return "border-l-4 border-l-teal-500";
       case "confirmed":
-        return "bg-green-50 dark:bg-green-900/10 border-l-4 border-l-green-500";
+        return "border-l-4 border-l-emerald-500";
       case "processing":
-        return "bg-purple-50 dark:bg-purple-900/10 border-l-4 border-l-purple-500";
+        return "border-l-4 border-l-purple-500";
       case "shipped":
-        return "bg-orange-50 dark:bg-orange-900/10 border-l-4 border-l-orange-500";
+        return "border-l-4 border-l-amber-500";
       case "delivered":
-        return "bg-green-50 dark:bg-green-900/10 border-l-4 border-l-green-500";
+        return "border-l-4 border-l-emerald-500";
       default:
         return "";
     }
   };
 
-  const getInitials = (name) => {
-    return name
-      .split(' ')
-      .map(word => word[0])
-      .join('')
+  const getInitials = (name) =>
+    (name || "A")
+      .split(" ")
+      .map((w) => w[0])
+      .join("")
       .toUpperCase()
       .slice(0, 2);
-  };
 
   const handleOrderClick = (order) => {
-    // You can implement navigation to order details or show a modal
-    console.log('Order clicked:', order);
-    // For now, just mark as read
     markAsRead(order.id);
   };
 
+  const getGreeting = () => {
+    const h = new Date().getHours();
+    if (h < 12) return "Good morning";
+    if (h < 17) return "Good afternoon";
+    return "Good evening";
+  };
+
+  const today = new Date().toLocaleDateString("en-IN", {
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+  });
+
   return (
-    <header className="sticky top-0 bg-white dark:bg-gray-900 border-b border-gray-100 dark:border-gray-700 shadow-sm relative z-40">
-      <div className="flex justify-between items-center px-4 md:px-6 py-3">
-        {/* Left section */}
-        <div className="flex items-center gap-4">
-          {/* Mobile sidebar toggle */}
+    <header className="glass-strong sticky top-0 z-30 h-[72px] px-4 md:px-6 lg:px-8 flex items-center justify-between gap-4 border-x-0 border-t-0">
+      {/* Left section: toggles + greeting */}
+      <div className="flex items-center gap-3.5 min-w-0">
+        <button
+          onClick={toggleSidebar}
+          className="lg:hidden w-9 h-9 rounded-xl border border-teal-900/10 dark:border-white/10 flex items-center justify-center text-slate-600 dark:text-slate-300 hover:bg-teal-50 dark:hover:bg-white/5 transition-colors"
+          aria-label="Toggle sidebar"
+        >
+          <FiMenu size={18} />
+        </button>
+
+        <button
+          onClick={onToggleCollapse}
+          className="hidden lg:flex w-9 h-9 rounded-xl border border-teal-900/10 dark:border-white/10 items-center justify-center text-slate-600 dark:text-slate-300 hover:bg-teal-50 hover:text-[#0F766E] dark:hover:bg-white/5 transition-colors"
+          title={isSidebarCollapsed ? "Expand sidebar" : "Collapse sidebar"}
+        >
+          {isSidebarCollapsed ? <FiChevronRight size={18} /> : <FiChevronLeft size={18} />}
+        </button>
+
+        <div className="hidden md:block min-w-0">
+          <div className="font-display text-lg font-bold tracking-tight leading-none truncate text-slate-900 dark:text-white">
+            {getGreeting()},{" "}
+            <span className="text-[#b3860f] dark:text-gold-400">
+              {(adminData.name || "Admin").split(" ")[0]}
+            </span>
+          </div>
+          <div className="text-[11px] mt-1 text-slate-500 dark:text-slate-400">{today}</div>
+        </div>
+      </div>
+
+      {/* Right section */}
+      <div className="flex items-center gap-2 shrink-0">
+        {toggleTheme && (
           <button
-            onClick={toggleSidebar}
-            className="lg:hidden p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-700 dark:text-gray-300 transition-colors"
-            aria-label="Toggle sidebar"
+            onClick={toggleTheme}
+            title={darkMode ? "Switch to light mode" : "Switch to dark mode"}
+            className="w-9 h-9 rounded-xl border border-teal-900/10 dark:border-white/10 flex items-center justify-center text-slate-600 dark:text-slate-300 hover:bg-teal-50 hover:text-[#0F766E] dark:hover:bg-white/5 transition-colors"
+            aria-label="Toggle theme"
           >
-            <FiMenu size={20} />
+            {darkMode ? <FiSun size={16} /> : <FiMoon size={16} />}
           </button>
-          {/* Desktop collapse/expand toggle */}
+        )}
+
+        {/* Notifications Bell */}
+        <div className="relative" ref={notificationsRef}>
           <button
-            onClick={onToggleCollapse}
-            className="hidden lg:flex items-center justify-center p-1.5 rounded-lg text-white transition-all duration-200"
-            style={{ backgroundColor: "black" }}
-            title={isSidebarCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+            onClick={() => {
+              setNotificationsOpen(!notificationsOpen);
+              setIsOpen(false);
+            }}
+            className="relative w-9 h-9 rounded-xl border border-teal-900/10 dark:border-white/10 flex items-center justify-center text-slate-600 dark:text-slate-300 hover:bg-teal-50 hover:text-[#0F766E] dark:hover:bg-white/5 transition-colors"
+            aria-label="Notifications"
           >
-            {isSidebarCollapsed
-              ? <FiChevronRight className="w-6 h-6" />
-              : <FiChevronLeft className="w-6 h-6" />
-            }
+            <FiBell size={16} />
+            {unreadCount > 0 && (
+              <span className="absolute -top-1 -right-1 w-4 h-4 bg-rose-500 text-white text-[10px] font-bold rounded-full flex items-center justify-center shadow-sm">
+                {unreadCount}
+              </span>
+            )}
           </button>
+
+          <AnimatePresence>
+            {notificationsOpen && (
+              <motion.div
+                initial={{ opacity: 0, y: -10, scale: 0.95 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, y: -10, scale: 0.95 }}
+                transition={{ duration: 0.18, ease: "easeOut" }}
+                className="fixed sm:absolute left-3 right-3 sm:left-auto sm:right-0 top-[76px] sm:top-auto sm:mt-2 sm:w-88 glass-strong rounded-2xl shadow-2xl overflow-hidden z-50"
+              >
+                <div className="px-4 py-3 border-b border-teal-900/10 dark:border-white/10 flex justify-between items-center">
+                  <div className="flex items-center gap-2">
+                    <h3 className="font-display font-bold text-sm text-slate-800 dark:text-white">
+                      Fresh Orders
+                    </h3>
+                    {unreadCount > 0 && (
+                      <span className="text-[10px] font-bold bg-teal-50 text-[#0F766E] dark:bg-teal-900/40 dark:text-teal-300 px-2 py-0.5 rounded-full">
+                        {unreadCount} new
+                      </span>
+                    )}
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <button
+                      onClick={fetchFreshOrders}
+                      disabled={loading}
+                      className="p-1 text-slate-500 hover:text-[#0F766E] transition-colors"
+                      title="Refresh orders"
+                    >
+                      <FiRefreshCw size={14} className={loading ? "animate-spin" : ""} />
+                    </button>
+                    {unreadCount > 0 && (
+                      <button
+                        onClick={markAllAsRead}
+                        className="text-xs font-semibold text-[#0F766E] dark:text-teal-400 hover:underline"
+                      >
+                        Mark all read
+                      </button>
+                    )}
+                  </div>
+                </div>
+
+                <div className="max-h-96 overflow-y-auto divide-y divide-slate-100 dark:divide-white/5">
+                  {loading ? (
+                    <div className="p-6 flex flex-col items-center justify-center">
+                      <Loader size="sm" />
+                      <p className="text-xs text-slate-500 mt-2">Loading fresh orders...</p>
+                    </div>
+                  ) : error ? (
+                    <div className="p-4 text-center">
+                      <FiAlertTriangle className="text-amber-500 mx-auto mb-2" size={20} />
+                      <p className="text-xs text-rose-500">Failed to load orders</p>
+                      <button onClick={fetchFreshOrders} className="text-xs text-[#0F766E] hover:underline mt-1">
+                        Try again
+                      </button>
+                    </div>
+                  ) : freshOrders.length > 0 ? (
+                    freshOrders.map((order) => (
+                      <div
+                        key={order.id}
+                        onClick={() => handleOrderClick(order)}
+                        className={`px-4 py-3 hover:bg-teal-50/50 dark:hover:bg-white/5 cursor-pointer transition-colors ${getStatusColor(order.type)} ${
+                          !order.read ? "bg-teal-50/30 dark:bg-teal-900/10" : ""
+                        }`}
+                      >
+                        <div className="flex items-start gap-3">
+                          <div className="mt-0.5">{getIconForType(order.type)}</div>
+                          <div className="flex-1 min-w-0">
+                            <p className={`text-xs font-semibold ${!order.read ? "text-slate-900 dark:text-white" : "text-slate-600 dark:text-slate-300"}`}>
+                              {order.text}
+                            </p>
+                            <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">{order.details}</p>
+                            <p className="text-[10px] text-slate-400 mt-1">{order.time}</p>
+                          </div>
+                          {!order.read && <div className="w-2 h-2 bg-[#0F766E] rounded-full mt-1.5 shrink-0" />}
+                        </div>
+                      </div>
+                    ))
+                  ) : (
+                    <div className="p-6 text-center">
+                      <FiCheckCircle className="text-emerald-500 mx-auto mb-2" size={24} />
+                      <p className="text-xs text-slate-500">No fresh orders at the moment</p>
+                    </div>
+                  )}
+                </div>
+
+                {freshOrders.length > 0 && (
+                  <div className="px-4 py-2.5 border-t border-teal-900/10 dark:border-white/10 text-center">
+                    <button
+                      onClick={() => {
+                        setNotificationsOpen(false);
+                        window.location.href = "/admin/orders";
+                      }}
+                      className="text-xs font-semibold text-[#0F766E] dark:text-teal-400 hover:underline"
+                    >
+                      View all orders
+                    </button>
+                  </div>
+                )}
+              </motion.div>
+            )}
+          </AnimatePresence>
         </div>
 
-        {/* Right section */}
-        <div className="flex items-center gap-2 sm:gap-4">
-          {/* Theme Toggle */}
-          {toggleTheme && (
-            <button
-              onClick={toggleTheme}
-              className="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-700 dark:text-gray-300 transition-colors"
-              title={darkMode ? "Switch to light mode" : "Switch to dark mode"}
-            >
-              {darkMode ? <FiSun size={20} /> : <FiMoon size={20} />}
-            </button>
-          )}
-
-          {/* Notifications */}
-          <div className="relative" ref={notificationsRef}>
+        {/* User profile + sign out */}
+        <div className="flex items-center gap-3 pl-3 ml-1 border-l border-teal-900/10 dark:border-white/10">
+          <div className="relative" ref={dropdownRef}>
             <button
               onClick={() => {
-                setNotificationsOpen(!notificationsOpen);
-                setIsOpen(false);
+                setIsOpen(!isOpen);
+                setNotificationsOpen(false);
               }}
-              className="p-2 rounded-lg relative hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-700 dark:text-gray-300 transition-colors"
-              aria-label="Notifications"
+              className="flex items-center gap-2.5 text-left rounded-xl p-1 hover:bg-teal-50/60 dark:hover:bg-white/5 transition-colors"
+              aria-label="Account menu"
             >
-              <FiBell size={20} />
-              {unreadCount > 0 && (
-                <span className="absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center font-medium animate-pulse">
-                  {unreadCount > 9 ? '9+' : unreadCount}
+              <div className="p-px rounded-xl bg-teal-500/40">
+                <div className="w-9 h-9 rounded-[10px] flex items-center justify-center font-display font-bold text-sm bg-white dark:bg-slate-900 text-[#0F766E] dark:text-teal-300">
+                  {getInitials(adminData.name)}
+                </div>
+              </div>
+              <div className="hidden xl:block">
+                <span className="text-xs font-bold block leading-none text-slate-800 dark:text-white">
+                  {adminData.name}
                 </span>
-              )}
+                <span className="text-[10px] text-slate-500 dark:text-slate-400 mt-1 block">
+                  {adminData.email || "Administrator"}
+                </span>
+              </div>
+              <FiChevronDown className="hidden sm:block w-3.5 h-3.5 text-slate-400" />
             </button>
 
             <AnimatePresence>
-              {notificationsOpen && (
+              {isOpen && (
                 <motion.div
                   initial={{ opacity: 0, y: -10, scale: 0.95 }}
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={{ opacity: 0, y: -10, scale: 0.95 }}
-                  transition={{ duration: 0.2, ease: "easeOut" }}
-                  className="absolute right-0 mt-2 w-80 sm:w-96 bg-white dark:bg-gray-800 rounded-2xl shadow-xl border border-gray-100 dark:border-gray-700 overflow-hidden z-50"
+                  transition={{ duration: 0.18, ease: "easeOut" }}
+                  className="absolute right-0 mt-2 w-56 glass-strong rounded-2xl shadow-2xl overflow-hidden z-50"
                 >
-                  <div className="px-4 py-3 border-b border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-900">
-                    <div className="flex items-center justify-between">
-                      <div>
-                        <p className="font-medium text-gray-900 dark:text-white">Order Notifications</p>
-                        <p className="text-xs text-gray-500 dark:text-gray-400">
-                          {unreadCount} new {unreadCount === 1 ? "order" : "orders"}
-                        </p>
-                      </div>
-                      {unreadCount > 0 && (
-                        <button
-                          onClick={markAllAsRead}
-                          className="text-xs text-gold-700 dark:text-gold-400 hover:text-gold-900 dark:hover:text-gold-300 font-semibold"
-                        >
-                          Mark all read
-                        </button>
-                      )}
-                    </div>
+                  <div className="px-4 py-3 border-b border-teal-900/10 dark:border-white/10">
+                    <p className="text-xs font-bold text-slate-800 dark:text-white truncate">{adminData.name}</p>
+                    <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate mt-0.5">{adminData.email}</p>
                   </div>
-
-                  <div className="max-h-80 overflow-y-auto">
-                    {error ? (
-                      <div className="px-4 py-4 text-center">
-                        <FiAlertTriangle className="w-8 h-8 text-yellow-500 mx-auto mb-2" />
-                        <p className="text-sm text-gray-500 dark:text-gray-400">Failed to load orders</p>
-                        <p className="text-xs text-gray-400 dark:text-gray-500 mt-1">{error}</p>
-                        <button
-                          onClick={fetchFreshOrders}
-                          className="mt-2 text-xs text-gold-700 dark:text-gold-400 hover:text-gold-900 dark:hover:text-gold-300"
-                        >
-                          Try Again
-                        </button>
-                      </div>
-                    ) : loading ? (
-                      <div className="px-4 py-8">
-                        <Loader size="sm" label="Loading orders..." />
-                      </div>
-                    ) : freshOrders.length > 0 ? (
-                      freshOrders.map((order) => (
-                        <motion.div
-                          key={order.id}
-                          initial={{ opacity: 0, x: -20 }}
-                          animate={{ opacity: 1, x: 0 }}
-                          className={`px-4 py-3 border-b border-gray-100 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700 cursor-pointer transition-colors ${!order.read ? getStatusColor(order.type) : ""
-                            }`}
-                          onClick={() => handleOrderClick(order)}
-                        >
-                          <div className="flex items-start gap-3">
-                            <div className="mt-0.5 flex-shrink-0">{getIconForType(order.type)}</div>
-                            <div className="flex-1 min-w-0">
-                              <p className="text-sm font-medium text-gray-900 dark:text-white truncate">
-                                {order.text}
-                              </p>
-                              <p className="text-xs text-gray-500 dark:text-gray-400 mt-1 line-clamp-2">
-                                {order.details}
-                              </p>
-                              <div className="flex items-center justify-between mt-1">
-                                <p className="text-xs text-gray-400 dark:text-gray-500">{order.time}</p>
-                                <span className={`text-xs px-2 py-1 rounded-full capitalize ${order.type === 'new' ? 'bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200' :
-                                  order.type === 'confirmed' ? 'bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200' :
-                                    order.type === 'processing' ? 'bg-purple-100 text-purple-800 dark:bg-purple-900 dark:text-purple-200' :
-                                      order.type === 'shipped' ? 'bg-orange-100 text-orange-800 dark:bg-orange-900 dark:text-orange-200' :
-                                        'bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200'
-                                  }`}>
-                                  {order.type}
-                                </span>
-                              </div>
-                            </div>
-                            {!order.read && (
-                              <span className="h-2 w-2 rounded-full bg-blue-500 mt-1.5 flex-shrink-0"></span>
-                            )}
-                          </div>
-                        </motion.div>
-                      ))
-                    ) : (
-                      <div className="px-4 py-8 text-center">
-                        <FiShoppingCart className="w-8 h-8 text-gray-400 mx-auto mb-2" />
-                        <p className="text-sm text-gray-500 dark:text-gray-400">No new orders</p>
-                        <p className="text-xs text-gray-400 dark:text-gray-500 mt-1">New orders will appear here</p>
-                      </div>
-                    )}
+                  <div className="p-1.5">
+                    <button
+                      onClick={() => {
+                        setIsOpen(false);
+                        window.location.href = "/admin/settings/app-version";
+                      }}
+                      className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium text-slate-700 dark:text-slate-300 hover:bg-teal-50 dark:hover:bg-white/5"
+                    >
+                      <FiSettings size={14} /> Settings
+                    </button>
+                    <button
+                      onClick={handleLogout}
+                      className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-900/20"
+                    >
+                      <FiLogOut size={14} /> Sign Out
+                    </button>
                   </div>
-
-                  {(freshOrders.length > 0 || error) && (
-                    <div className="px-4 py-3 border-t border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-900">
-                      <button
-                        onClick={fetchFreshOrders}
-                        className="w-full text-xs text-gold-700 dark:text-gold-400 hover:text-gold-900 dark:hover:text-gold-300 font-semibold flex items-center justify-center gap-2"
-                      >
-                        <FiRefreshCw className="w-3 h-3" />
-                        Refresh Orders
-                      </button>
-                    </div>
-                  )}
                 </motion.div>
               )}
             </AnimatePresence>
           </div>
 
-          {/* Admin Info & Dropdown */}
-          <div className="flex items-center gap-2 sm:gap-3">
-            {/* Admin Info - Hidden on very small screens */}
-            <div className="hidden sm:flex items-center gap-3">
-              <div className="w-8 h-8 rounded-full bg-black flex items-center justify-center text-white font-medium text-sm shadow-sm">
-                {getInitials(adminData.name)}
-              </div>
-              <div className="hidden md:block">
-                <p className="text-sm font-medium text-gray-900 dark:text-white truncate max-w-32">
-                  {adminData.name}
-                </p>
-                <p className="text-xs text-gray-500 dark:text-gray-400">Admin</p>
-              </div>
-            </div>
-
-            {/* Admin Dropdown */}
-            <div className="relative" ref={dropdownRef}>
-              <button
-                onClick={() => {
-                  setIsOpen(!isOpen);
-                  setNotificationsOpen(false);
-                }}
-                className="flex items-center gap-1 px-2 py-1.5 rounded-lg transition-all duration-200 hover:bg-gray-100 dark:hover:bg-gray-800 group"
-                aria-label="Account menu"
-              >
-                {/* Show avatar on mobile when admin info is hidden */}
-                <div className="sm:hidden w-8 h-8 rounded-full bg-black flex items-center justify-center text-white font-medium text-sm shadow-sm">
-                  {getInitials(adminData.name)}
-                </div>
-                <motion.div
-                  animate={{ rotate: isOpen ? 180 : 0 }}
-                  transition={{ duration: 0.2 }}
-                  className="hidden sm:block"
-                >
-                  <FiChevronDown className="text-gray-500 dark:text-gray-400 group-hover:text-gray-700 dark:group-hover:text-gray-300" />
-                </motion.div>
-              </button>
-
-              <AnimatePresence>
-                {isOpen && (
-                  <motion.div
-                    initial={{ opacity: 0, y: -10, scale: 0.95 }}
-                    animate={{ opacity: 1, y: 0, scale: 1 }}
-                    exit={{ opacity: 0, y: -10, scale: 0.95 }}
-                    transition={{ duration: 0.2, ease: "easeOut" }}
-                    className="absolute right-0 mt-2 w-56 bg-white dark:bg-gray-800 rounded-2xl shadow-xl border border-gray-100 dark:border-gray-700 overflow-hidden z-50"
-                  >
-                    <div className="px-1 py-1">
-                      <div className="px-4 py-3 border-b border-gray-100 dark:border-gray-700">
-                        <div className="flex items-center gap-3">
-                          <div className="w-10 h-10 rounded-full bg-black flex items-center justify-center text-white font-medium">
-                            {getInitials(adminData.name)}
-                          </div>
-                          <div className="flex-1 min-w-0">
-                            <p className="text-sm font-medium text-gray-900 dark:text-white truncate">
-                              {adminData.name}
-                            </p>
-                            <p className="text-xs text-gray-500 dark:text-gray-400 truncate">
-                              {adminData.email}
-                            </p>
-                          </div>
-                        </div>
-                      </div>
-
-                      <div className="py-1">
-                        <button className="w-full flex items-center px-4 py-3 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 hover:text-gray-900 dark:hover:text-white transition-colors">
-                          <FiSettings className="mr-3 text-gray-500 dark:text-gray-400" size={16} />
-                          Settings
-                        </button>
-
-                        <button
-                          onClick={handleLogout}
-                          className="w-full flex items-center px-4 py-3 text-sm text-red-600 dark:text-red-400 hover:bg-gray-100 dark:hover:bg-gray-700 hover:text-red-800 dark:hover:text-red-300 transition-colors"
-                        >
-                          <FiLogOut className="mr-3" size={16} />
-                          Logout
-                        </button>
-                      </div>
-                    </div>
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </div>
-          </div>
+          <button
+            onClick={handleLogout}
+            title="Sign Out"
+            className="hidden sm:flex w-9 h-9 rounded-xl border border-teal-900/10 dark:border-white/10 items-center justify-center text-slate-600 dark:text-slate-300 hover:bg-rose-50 hover:text-rose-600 dark:hover:bg-rose-900/20 transition-colors"
+          >
+            <FiLogOut size={16} />
+          </button>
         </div>
       </div>
     </header>
