@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { FiSend, FiBell, FiUsers, FiUser, FiAlertCircle, FiCheck, FiClock, FiCalendar, FiPause, FiPlay, FiTrash2 } from "react-icons/fi";
 import PageHeader from "../../components/ui/PageHeader";
+import DynamicNotificationTemplates from "./DynamicNotificationTemplates";
 
 const BASE_URL = `${(import.meta.env.DEV ? import.meta.env.VITE_BASE_URL : null) || 'https://admin.gmkart.com/proxy'}/api/admin/notifications`;
 
@@ -766,6 +767,9 @@ const NotificationsPage = () => {
           )}
         </div>
       </div>
+
+      {/* ================= DYNAMIC SYSTEM & CART NOTIFICATIONS ================= */}
+      <DynamicNotificationTemplates showToast={showToast} />
 
       {/* ================= EDITABLE AUTOMATED ORDER NUDGES ================= */}
       <div className="mt-6 glass rounded-2xl p-6">

@@ -6,6 +6,7 @@ import Loader from "../../components/ui/Loader";
 const BASE_URL = `${(import.meta.env.DEV ? import.meta.env.VITE_BASE_URL : null) || 'https://admin.gmkart.com/proxy'}/api`;
 
 const STATUS_BADGES = {
+  awaiting_pincode: { label: "Checking pincode", color: "bg-purple-100 text-purple-800" },
   awaiting_address: { label: "Collecting address", color: "bg-orange-100 text-orange-800" },
   awaiting_payment_method: { label: "Awaiting payment choice", color: "bg-yellow-100 text-yellow-800" },
   awaiting_coupon: { label: "Entering coupon", color: "bg-pink-100 text-pink-800" },
@@ -96,6 +97,7 @@ const WhatsappOrdersTab = () => {
 
   const statusOptions = [
     { value: "all", label: "All Status" },
+    { value: "awaiting_pincode", label: "Checking pincode" },
     { value: "awaiting_address", label: "Collecting address" },
     { value: "awaiting_payment_method", label: "Awaiting payment choice" },
     { value: "pending", label: "Payment link sent" },
