@@ -36,6 +36,9 @@ export const usePermissions = () => {
   const hasPermission = useCallback((permission) => {
     if (superAdmin || role === 'super_admin') return true;
     if (permissions.includes('*')) return true;
+    if (Array.isArray(permission)) {
+      return permission.some(p => permissions.includes(p));
+    }
     return permissions.includes(permission);
   }, [superAdmin, role, permissions]);
 

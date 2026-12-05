@@ -433,7 +433,7 @@ function App() {
           <Route
             path="/admin/scratch-cards"
             element={
-              <ProtectedRoute requiredPermission={PERMISSIONS.PRODUCTS_VIEW}>
+              <ProtectedRoute requiredPermission={[PERMISSIONS.SCRATCH_CARDS_VIEW, PERMISSIONS.PRODUCTS_VIEW]}>
                 <ScratchCardsPage />
               </ProtectedRoute>
             }

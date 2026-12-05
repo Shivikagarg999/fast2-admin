@@ -112,6 +112,9 @@ export const PERMISSIONS = {
 
   // Marketing / social post generator
   MARKETING_VIEW: 'marketing.view',
+
+  // Scratch Cards
+  SCRATCH_CARDS_VIEW: 'scratch_cards.view',
 };
 
 // Permission groups for easier management
@@ -213,6 +216,7 @@ export const PERMISSION_GROUPS = {
     label: 'Marketing',
     permissions: [
       PERMISSIONS.MARKETING_VIEW,
+      PERMISSIONS.WHATSAPP_VIEW,
       PERMISSIONS.BANNERS_VIEW,
       PERMISSIONS.BANNERS_CREATE,
       PERMISSIONS.BANNERS_EDIT,
@@ -225,6 +229,11 @@ export const PERMISSION_GROUPS = {
       PERMISSIONS.DISCOUNTS_CREATE,
       PERMISSIONS.DISCOUNTS_EDIT,
       PERMISSIONS.DISCOUNTS_DELETE,
+      PERMISSIONS.POPUPS_VIEW,
+      PERMISSIONS.POPUPS_CREATE,
+      PERMISSIONS.POPUPS_EDIT,
+      PERMISSIONS.POPUPS_DELETE,
+      PERMISSIONS.SCRATCH_CARDS_VIEW,
     ],
   },
   contacts: {
@@ -259,10 +268,6 @@ export const PERMISSION_GROUPS = {
       PERMISSIONS.ROLES_EDIT,
       PERMISSIONS.ROLES_DELETE,
     ],
-  },
-  whatsapp: {
-    label: 'WhatsApp Inbox',
-    permissions: [PERMISSIONS.WHATSAPP_VIEW],
   },
   reports: {
     label: 'Reports',
@@ -330,6 +335,11 @@ export const getPermissionLabel = (permission) => {
     [PERMISSIONS.DISCOUNTS_CREATE]: 'Create Discounts',
     [PERMISSIONS.DISCOUNTS_EDIT]: 'Edit Discounts',
     [PERMISSIONS.DISCOUNTS_DELETE]: 'Delete Discounts',
+    [PERMISSIONS.POPUPS_VIEW]: 'View Popups & Notifications',
+    [PERMISSIONS.POPUPS_CREATE]: 'Create Popups & Notifications',
+    [PERMISSIONS.POPUPS_EDIT]: 'Edit Popups & Notifications',
+    [PERMISSIONS.POPUPS_DELETE]: 'Delete Popups & Notifications',
+    [PERMISSIONS.SCRATCH_CARDS_VIEW]: 'View Scratch Cards',
     [PERMISSIONS.CONTACTS_VIEW]: 'View Contacts',
     [PERMISSIONS.CONTACTS_EDIT]: 'Edit Contacts',
     [PERMISSIONS.CONTACTS_DELETE]: 'Delete Contacts',

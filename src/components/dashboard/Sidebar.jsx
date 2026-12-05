@@ -221,7 +221,7 @@ const Sidebar = ({ isOpen, onClose, isCollapsed }) => {
           name: "Scratch Cards",
           path: "/admin/scratch-cards",
           icon: <FiGift className="w-4 h-4" />,
-          permission: PERMISSIONS.PRODUCTS_VIEW,
+          permission: [PERMISSIONS.SCRATCH_CARDS_VIEW, PERMISSIONS.PRODUCTS_VIEW],
         }
       ]
     },
