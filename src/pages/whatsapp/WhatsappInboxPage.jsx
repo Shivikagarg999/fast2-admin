@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, useCallback } from "react";
-import { FiSend, FiPlay, FiPause, FiMessageCircle, FiFileText, FiPlus, FiCheck, FiClock, FiAlertCircle, FiUsers } from "react-icons/fi";
+import { FiSend, FiPlay, FiPause, FiMessageCircle, FiFileText, FiPlus, FiCheck, FiClock, FiAlertCircle, FiUsers, FiArrowDown } from "react-icons/fi";
 import Modal from "../../components/common/Modal";
 
 const BASE_URL = `${(import.meta.env.DEV ? import.meta.env.VITE_BASE_URL : null) || 'https://admin.gmkart.com/proxy'}/api`;
@@ -24,7 +24,12 @@ const WhatsappInboxPage = () => {
   const [loadingMessages, setLoadingMessages] = useState(false);
   const [draft, setDraft] = useState('');
   const [sending, setSending] = useState(false);
+  const [showScrollToBottom, setShowScrollToBottom] = useState(false);
   const messagesEndRef = useRef(null);
+  const messagesContainerRef = useRef(null);
+  const isNearBottomRef = useRef(true);
+  const lastMessageIdRef = useRef(null);
+  const forceScrollRef = useRef(false);
 
   const [templates, setTemplates] = useState([]);
   const [loadingTemplates, setLoadingTemplates] = useState(false);
@@ -96,12 +101,43 @@ const WhatsappInboxPage = () => {
   }, [selectedPhone, fetchMessages]);
 
   useEffect(() => {
-    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+    if (!messages.length) {
+      lastMessageIdRef.current = null;
+      return;
+    }
+    const latestId = messages[messages.length - 1]?._id || messages.length;
+    const hasNewMessage = latestId !== lastMessageIdRef.current;
+    lastMessageIdRef.current = latestId;
+
+    if (forceScrollRef.current || (hasNewMessage && isNearBottomRef.current)) {
+      forceScrollRef.current = false;
+      messagesEndRef.current?.scrollIntoView({ behavior: hasNewMessage ? 'smooth' : 'auto' });
+      setShowScrollToBottom(false);
+    }
   }, [messages]);
+
+  const handleMessagesScroll = () => {
+    const el = messagesContainerRef.current;
+    if (!el) return;
+    const distanceFromBottom = el.scrollHeight - el.scrollTop - el.clientHeight;
+    const nearBottom = distanceFromBottom < 100;
+    isNearBottomRef.current = nearBottom;
+    setShowScrollToBottom(!nearBottom);
+  };
+
+  const scrollToBottom = () => {
+    isNearBottomRef.current = true;
+    setShowScrollToBottom(false);
+    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+  };
 
   const openConversation = (phone) => {
     setSelectedPhone(phone);
     setMessages([]);
+    lastMessageIdRef.current = null;
+    isNearBottomRef.current = true;
+    forceScrollRef.current = true;
+    setShowScrollToBottom(false);
     setConversations((prev) => prev.map((c) => (c.phone === phone ? { ...c, unreadByAdmin: 0 } : c)));
   };
 
@@ -345,9 +381,9 @@ const WhatsappInboxPage = () => {
   };
 
   return (
-    <div className="h-[calc(100vh-80px)] flex glass rounded-2xl overflow-hidden">
+    <div className="h-[calc(100vh-140px)] min-h-[500px] flex glass rounded-2xl overflow-hidden">
       {/* Conversation list */}
-      <div className="w-[340px] border-r border-gray-100 flex flex-col bg-white">
+      <div className="w-[340px] min-h-0 border-r border-gray-100 flex flex-col bg-white">
         <div className="px-5 pt-5 pb-4 border-b border-gray-100">
           <div className="flex items-center gap-2.5">
             <div
@@ -378,7 +414,7 @@ const WhatsappInboxPage = () => {
             </button>
           </div>
         </div>
-        <div className="flex-1 overflow-y-auto">
+        <div className="flex-1 min-h-0 overflow-y-auto">
           {loadingList ? (
             <p className="text-sm text-gray-400 text-center py-12">Loading...</p>
           ) : conversations.length === 0 ? (
@@ -442,7 +478,7 @@ const WhatsappInboxPage = () => {
       </div>
 
       {/* Thread */}
-      <div className="flex-1 flex flex-col bg-[#F7F8FA]">
+      <div className="flex-1 min-w-0 min-h-0 flex flex-col bg-[#F7F8FA] relative">
         {!selectedPhone ? (
           <div className="flex-1 flex flex-col items-center justify-center text-gray-400">
             <div className="w-16 h-16 rounded-full bg-gray-100 flex items-center justify-center mb-3">
@@ -482,14 +518,18 @@ const WhatsappInboxPage = () => {
               </button>
             </div>
 
-            <div className="flex-1 overflow-y-auto px-5 py-4 space-y-2.5">
+            <div
+              ref={messagesContainerRef}
+              onScroll={handleMessagesScroll}
+              className="flex-1 min-h-0 overflow-y-auto px-5 py-4 space-y-2.5"
+            >
               {loadingMessages ? (
                 <p className="text-sm text-gray-400 text-center">Loading...</p>
               ) : (
                 messages.map((m) => (
                   <div key={m._id} className={`flex ${m.direction === 'out' ? 'justify-end' : 'justify-start'}`}>
                     <div
-                      className="max-w-[65%] rounded-2xl px-3.5 py-2.5 text-sm shadow-sm"
+                      className="max-w-[70%] rounded-2xl px-3.5 py-2.5 text-sm shadow-sm"
                       style={{
                         backgroundColor: m.direction === 'out' ? (m.sentBy === 'admin' ? '#111827' : '#DCF8C6') : 'white',
                         color: m.direction === 'out' && m.sentBy === 'admin' ? 'white' : '#111827',
@@ -497,7 +537,7 @@ const WhatsappInboxPage = () => {
                         borderBottomLeftRadius: m.direction === 'in' ? 4 : 16,
                       }}
                     >
-                      <p className="whitespace-pre-wrap leading-relaxed">{m.body}</p>
+                      <p className="whitespace-pre-wrap break-words leading-relaxed">{m.body}</p>
                       <div className="flex items-center gap-1.5 mt-1 justify-end">
                         <span className="text-[10px] opacity-60">{formatTime(m.createdAt)}</span>
                         {m.direction === 'out' && (
@@ -511,6 +551,17 @@ const WhatsappInboxPage = () => {
               <div ref={messagesEndRef} />
             </div>
 
+            {showScrollToBottom && (
+              <button
+                type="button"
+                onClick={scrollToBottom}
+                title="Jump to latest messages"
+                className="absolute bottom-20 right-6 z-10 flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white border border-gray-200 shadow-md text-xs font-semibold text-gray-700 hover:bg-gray-50"
+              >
+                <FiArrowDown className="w-3.5 h-3.5" /> Latest
+              </button>
+            )}
+
             <div className="px-4 py-3 border-t border-gray-100 flex items-center gap-2 bg-white">
               <button
                 onClick={openTemplatePicker}
@@ -521,7 +572,7 @@ const WhatsappInboxPage = () => {
                 <FiFileText className="w-4 h-4" />
               </button>
               <input
-                className="flex-1 border border-gray-200 bg-gray-50 rounded-full px-4 py-2.5 text-sm focus:ring-2 focus:ring-green-200 focus:border-green-400 focus:bg-white outline-none transition-colors"
+                className="flex-1 border border-gray-200 bg-gray-50 text-gray-900 rounded-full px-4 py-2.5 text-sm focus:ring-2 focus:ring-green-200 focus:border-green-400 focus:bg-white outline-none transition-colors"
                 placeholder="Type a message..."
                 value={draft}
                 onChange={(e) => setDraft(e.target.value)}
