@@ -6,6 +6,16 @@ const BASE_URL = `${(import.meta.env.DEV ? import.meta.env.VITE_BASE_URL : null)
 
 const emptyTemplateForm = { name: '', category: 'UTILITY', language: 'en_US', bodyText: '', buttons: [] };
 
+// Lead/customer classification labels an admin can stick on a conversation.
+const COMMON_TAGS = [
+  { key: 'followup', label: 'Follow-up', color: '#b45309', bg: '#fffbeb' },
+  { key: 'regular', label: 'Regular', color: '#15803d', bg: '#f0fdf4' },
+  { key: 'lead', label: 'Lead', color: '#2563eb', bg: '#eff6ff' },
+  { key: 'vip', label: 'VIP', color: '#9333ea', bg: '#faf5ff' },
+  { key: 'not-interested', label: 'Not interested', color: '#6b7280', bg: '#f3f4f6' },
+];
+const tagStyle = (key) => COMMON_TAGS.find((t) => t.key === key) || { key, label: key, color: '#374151', bg: '#f3f4f6' };
+
 const statusBadge = (status) => {
   const map = {
     APPROVED: { color: '#15803d', bg: '#f0fdf4', icon: FiCheck },
@@ -18,6 +28,8 @@ const statusBadge = (status) => {
 const WhatsappInboxPage = () => {
   const [conversations, setConversations] = useState([]);
   const [loadingList, setLoadingList] = useState(true);
+  const [tagFilter, setTagFilter] = useState('all');
+  const [tagMenuOpen, setTagMenuOpen] = useState(false);
   const [selectedPhone, setSelectedPhone] = useState(null);
   const [selectedConversation, setSelectedConversation] = useState(null);
   const [messages, setMessages] = useState([]);
@@ -60,7 +72,8 @@ const WhatsappInboxPage = () => {
 
   const fetchConversations = useCallback(async () => {
     try {
-      const res = await fetch(`${BASE_URL}/admin/whatsapp/conversations`, { headers: getHeaders() });
+      const qs = tagFilter && tagFilter !== 'all' ? `?tag=${encodeURIComponent(tagFilter)}` : '';
+      const res = await fetch(`${BASE_URL}/admin/whatsapp/conversations${qs}`, { headers: getHeaders() });
       const result = await res.json();
       if (result.success) setConversations(result.data || []);
     } catch (err) {
@@ -68,7 +81,25 @@ const WhatsappInboxPage = () => {
     } finally {
       setLoadingList(false);
     }
-  }, []);
+  }, [tagFilter]);
+
+  const updateTag = async (phone, tag, action) => {
+    try {
+      const res = await fetch(`${BASE_URL}/admin/whatsapp/conversations/${phone}/tag`, {
+        method: 'PUT',
+        headers: getHeaders(),
+        body: JSON.stringify({ tag, action }),
+      });
+      const result = await res.json();
+      if (result.success) {
+        if (selectedPhone === phone) setSelectedConversation(result.data);
+        setConversations((prev) => prev.map((c) => (c.phone === phone ? { ...c, tags: result.data.tags } : c)));
+        if (tagFilter !== 'all') fetchConversations();
+      }
+    } catch (err) {
+      console.error(err);
+    }
+  };
 
   const fetchMessages = useCallback(async (phone, silent = false) => {
     if (!phone) return;
@@ -133,6 +164,7 @@ const WhatsappInboxPage = () => {
 
   const openConversation = (phone) => {
     setSelectedPhone(phone);
+    setTagMenuOpen(false);
     setMessages([]);
     lastMessageIdRef.current = null;
     isNearBottomRef.current = true;
@@ -413,6 +445,29 @@ const WhatsappInboxPage = () => {
               <FiFileText className="w-3.5 h-3.5" /> Templates
             </button>
           </div>
+          <div className="flex items-center gap-1.5 mt-3 flex-wrap">
+            <button
+              onClick={() => setTagFilter('all')}
+              className="text-[11px] font-semibold px-2 py-0.5 rounded-full transition-colors"
+              style={tagFilter === 'all'
+                ? { backgroundColor: '#111827', color: 'white' }
+                : { backgroundColor: '#f3f4f6', color: '#6b7280' }}
+            >
+              All
+            </button>
+            {COMMON_TAGS.map((t) => (
+              <button
+                key={t.key}
+                onClick={() => setTagFilter(t.key)}
+                className="text-[11px] font-semibold px-2 py-0.5 rounded-full transition-colors"
+                style={tagFilter === t.key
+                  ? { backgroundColor: t.color, color: 'white' }
+                  : { backgroundColor: t.bg, color: t.color }}
+              >
+                {t.label}
+              </button>
+            ))}
+          </div>
         </div>
         <div className="flex-1 min-h-0 overflow-y-auto">
           {loadingList ? (
@@ -468,6 +523,18 @@ const WhatsappInboxPage = () => {
                           Manual
                         </span>
                       )}
+                      {(c.tags || []).map((t) => {
+                        const s = tagStyle(t);
+                        return (
+                          <span
+                            key={t}
+                            className="text-[10px] font-semibold px-1.5 py-0.5 rounded-full"
+                            style={{ color: s.color, backgroundColor: s.bg }}
+                          >
+                            {s.label}
+                          </span>
+                        );
+                      })}
                     </div>
                   </div>
                 </button>
@@ -500,6 +567,52 @@ const WhatsappInboxPage = () => {
                 <div>
                   <p className="font-semibold text-sm text-gray-900">{selectedConversation?.customerName || selectedPhone}</p>
                   <p className="text-xs text-gray-400">{selectedPhone}</p>
+                  <div className="flex flex-wrap items-center gap-1 mt-1.5">
+                    {(selectedConversation?.tags || []).map((t) => {
+                      const s = tagStyle(t);
+                      return (
+                        <span
+                          key={t}
+                          className="inline-flex items-center gap-1 text-[10px] font-semibold px-1.5 py-0.5 rounded-full"
+                          style={{ color: s.color, backgroundColor: s.bg }}
+                        >
+                          {s.label}
+                          <button
+                            onClick={() => updateTag(selectedPhone, t, 'remove')}
+                            className="opacity-60 hover:opacity-100"
+                            title="Remove tag"
+                          >
+                            ✕
+                          </button>
+                        </span>
+                      );
+                    })}
+                    <div className="relative">
+                      <button
+                        onClick={() => setTagMenuOpen((o) => !o)}
+                        className="text-[10px] font-semibold px-1.5 py-0.5 rounded-full border border-dashed border-gray-300 text-gray-500 hover:bg-gray-50"
+                      >
+                        + Tag
+                      </button>
+                      {tagMenuOpen && (
+                        <div className="absolute z-20 mt-1 bg-white border border-gray-200 rounded-lg shadow-lg py-1 w-40">
+                          {COMMON_TAGS.filter((t) => !(selectedConversation?.tags || []).includes(t.key)).map((t) => (
+                            <button
+                              key={t.key}
+                              onClick={() => { updateTag(selectedPhone, t.key, 'add'); setTagMenuOpen(false); }}
+                              className="w-full text-left px-3 py-1.5 text-xs font-medium hover:bg-gray-50"
+                              style={{ color: t.color }}
+                            >
+                              {t.label}
+                            </button>
+                          ))}
+                          {COMMON_TAGS.every((t) => (selectedConversation?.tags || []).includes(t.key)) && (
+                            <p className="px-3 py-1.5 text-xs text-gray-400">All tags added</p>
+                          )}
+                        </div>
+                      )}
+                    </div>
+                  </div>
                 </div>
               </div>
               <button
