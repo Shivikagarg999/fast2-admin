@@ -30,6 +30,7 @@ const WhatsappInboxPage = () => {
   const [loadingList, setLoadingList] = useState(true);
   const [tagFilter, setTagFilter] = useState('all');
   const [tagMenuOpen, setTagMenuOpen] = useState(false);
+  const [customTag, setCustomTag] = useState('');
   const [selectedPhone, setSelectedPhone] = useState(null);
   const [selectedConversation, setSelectedConversation] = useState(null);
   const [messages, setMessages] = useState([]);
@@ -72,7 +73,9 @@ const WhatsappInboxPage = () => {
 
   const fetchConversations = useCallback(async () => {
     try {
-      const qs = tagFilter && tagFilter !== 'all' ? `?tag=${encodeURIComponent(tagFilter)}` : '';
+      let qs = '';
+      if (tagFilter === '__cart__') qs = '?hasCart=true';
+      else if (tagFilter && tagFilter !== 'all') qs = `?tag=${encodeURIComponent(tagFilter)}`;
       const res = await fetch(`${BASE_URL}/admin/whatsapp/conversations${qs}`, { headers: getHeaders() });
       const result = await res.json();
       if (result.success) setConversations(result.data || []);
@@ -467,6 +470,15 @@ const WhatsappInboxPage = () => {
                 {t.label}
               </button>
             ))}
+            <button
+              onClick={() => setTagFilter('__cart__')}
+              className="text-[11px] font-semibold px-2 py-0.5 rounded-full transition-colors"
+              style={tagFilter === '__cart__'
+                ? { backgroundColor: '#0C831F', color: 'white' }
+                : { backgroundColor: '#ecfdf3', color: '#0C831F' }}
+            >
+              🛒 In cart
+            </button>
           </div>
         </div>
         <div className="flex-1 min-h-0 overflow-y-auto">
@@ -521,6 +533,14 @@ const WhatsappInboxPage = () => {
                           style={{ color: '#c2410c', backgroundColor: '#fff7ed' }}
                         >
                           Manual
+                        </span>
+                      )}
+                      {c.hasCart && (
+                        <span
+                          className="text-[10px] font-semibold px-1.5 py-0.5 rounded-full"
+                          style={{ color: '#0C831F', backgroundColor: '#ecfdf3' }}
+                        >
+                          🛒 In cart
                         </span>
                       )}
                       {(c.tags || []).map((t) => {
@@ -595,7 +615,7 @@ const WhatsappInboxPage = () => {
                         + Tag
                       </button>
                       {tagMenuOpen && (
-                        <div className="absolute z-20 mt-1 bg-white border border-gray-200 rounded-lg shadow-lg py-1 w-40">
+                        <div className="absolute z-20 mt-1 bg-white border border-gray-200 rounded-lg shadow-lg py-1 w-44">
                           {COMMON_TAGS.filter((t) => !(selectedConversation?.tags || []).includes(t.key)).map((t) => (
                             <button
                               key={t.key}
@@ -606,9 +626,22 @@ const WhatsappInboxPage = () => {
                               {t.label}
                             </button>
                           ))}
-                          {COMMON_TAGS.every((t) => (selectedConversation?.tags || []).includes(t.key)) && (
-                            <p className="px-3 py-1.5 text-xs text-gray-400">All tags added</p>
-                          )}
+                          <form
+                            onSubmit={(e) => {
+                              e.preventDefault();
+                              const v = customTag.trim().toLowerCase();
+                              if (v) { updateTag(selectedPhone, v, 'add'); setCustomTag(''); setTagMenuOpen(false); }
+                            }}
+                            className="border-t border-gray-100 mt-1 pt-1.5 px-2 pb-1"
+                          >
+                            <input
+                              value={customTag}
+                              onChange={(e) => setCustomTag(e.target.value)}
+                              placeholder="Custom tag + Enter"
+                              maxLength={30}
+                              className="w-full border border-gray-200 rounded px-2 py-1 text-xs focus:ring-1 focus:ring-green-300 outline-none"
+                            />
+                          </form>
                         </div>
                       )}
                     </div>
