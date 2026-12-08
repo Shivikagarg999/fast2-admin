@@ -66,10 +66,35 @@ const WhatsappInboxPage = () => {
   const [bulkResult, setBulkResult] = useState(null);
   const [bulkError, setBulkError] = useState('');
 
+  const [welcomeMsg, setWelcomeMsg] = useState('');
+  const [welcomeDraft, setWelcomeDraft] = useState('');
+  const [welcomeEditing, setWelcomeEditing] = useState(false);
+  const [welcomeSaving, setWelcomeSaving] = useState(false);
+
   const getHeaders = () => ({
     Authorization: `Bearer ${localStorage.getItem('adminToken') || localStorage.getItem('token') || ''}`,
     'Content-Type': 'application/json',
   });
+
+  // Welcome message
+  const fetchWelcomeMsg = useCallback(async () => {
+    try {
+      const res = await fetch(`${BASE_URL}/app-config?app=customer`);
+      const r = await res.json();
+      if (r.success) { setWelcomeMsg(r.whatsappWelcomeMessage || ''); setWelcomeDraft(r.whatsappWelcomeMessage || ''); }
+    } catch {}
+  }, []);
+  const saveWelcomeMsg = async () => {
+    setWelcomeSaving(true);
+    try {
+      const res = await fetch(`${BASE_URL}/admin/app-config`, {
+        method: 'PUT', headers: getHeaders(),
+        body: JSON.stringify({ app: 'customer', whatsappWelcomeMessage: welcomeDraft }),
+      });
+      const r = await res.json();
+      if (r.success) { setWelcomeMsg(welcomeDraft); setWelcomeEditing(false); }
+    } catch {} finally { setWelcomeSaving(false); }
+  };
 
   const fetchConversations = useCallback(async () => {
     try {
@@ -123,9 +148,10 @@ const WhatsappInboxPage = () => {
 
   useEffect(() => {
     fetchConversations();
+    fetchWelcomeMsg();
     const interval = setInterval(fetchConversations, 5000);
     return () => clearInterval(interval);
-  }, [fetchConversations]);
+  }, [fetchConversations, fetchWelcomeMsg]);
 
   useEffect(() => {
     if (!selectedPhone) return;
@@ -448,6 +474,39 @@ const WhatsappInboxPage = () => {
               <FiFileText className="w-3.5 h-3.5" /> Templates
             </button>
           </div>
+          {/* Welcome message editor */}
+          <div className="mt-3 p-2.5 rounded-xl" style={{ backgroundColor: '#f0fdf4', border: '1px solid #bbf7d0' }}>
+            <div className="flex items-center justify-between mb-1">
+              <span className="text-[11px] font-bold text-gray-700">Welcome Message</span>
+              {!welcomeEditing ? (
+                <button onClick={() => { setWelcomeDraft(welcomeMsg); setWelcomeEditing(true); }}
+                  className="text-[10px] font-semibold px-2 py-0.5 rounded-full" style={{ backgroundColor: '#25D366', color: 'white' }}>
+                  Edit
+                </button>
+              ) : (
+                <div className="flex gap-1">
+                  <button onClick={saveWelcomeMsg} disabled={welcomeSaving}
+                    className="text-[10px] font-semibold px-2 py-0.5 rounded-full" style={{ backgroundColor: '#111827', color: 'white' }}>
+                    {welcomeSaving ? '...' : 'Save'}
+                  </button>
+                  <button onClick={() => setWelcomeEditing(false)}
+                    className="text-[10px] font-semibold px-2 py-0.5 rounded-full" style={{ backgroundColor: '#f3f4f6', color: '#6b7280' }}>
+                    Cancel
+                  </button>
+                </div>
+              )}
+            </div>
+            {welcomeEditing ? (
+              <textarea value={welcomeDraft} onChange={(e) => setWelcomeDraft(e.target.value)}
+                rows={2} placeholder="Welcome to GMKart! 🛒 Tap below to browse products."
+                className="w-full text-[11px] px-2 py-1.5 rounded-lg border border-green-200 focus:ring-1 focus:ring-green-400 focus:border-transparent resize-none" />
+            ) : (
+              <p className="text-[11px] text-gray-600 leading-snug truncate">
+                {welcomeMsg || 'Welcome to GMKart! 🛒 Tap below to browse products.'}
+              </p>
+            )}
+          </div>
+
           <div className="flex items-center gap-1.5 mt-3 flex-wrap">
             <button
               onClick={() => setTagFilter('all')}
