@@ -26,6 +26,7 @@ const emptyForm = {
   headerGradientStart: '',
   headerGradientEnd: '',
   homeAnimationUrl: '',
+  whatsappWelcomeMessage: '',
 };
 
 const HEX_COLOR_PATTERN = /^#[0-9A-Fa-f]{6}$/;
@@ -76,6 +77,7 @@ const AppVersionSettings = () => {
           homeAnimationUrl: result.homeAnimationUrl || '',
           headerGradientStart: result.headerGradientStart || '',
           headerGradientEnd: result.headerGradientEnd || '',
+          whatsappWelcomeMessage: result.whatsappWelcomeMessage || '',
         });
       } else {
         showToast('Failed to load app version settings.', 'error');
@@ -233,7 +235,8 @@ const AppVersionSettings = () => {
             freeDeliveryThreshold: Number(form.freeDeliveryThreshold),
             deliverySlabs: form.deliverySlabs,
             headerGradientStart: form.headerGradientStart,
-            headerGradientEnd: form.headerGradientEnd
+            headerGradientEnd: form.headerGradientEnd,
+            whatsappWelcomeMessage: form.whatsappWelcomeMessage
           }),
           ...(selectedApp === 'driver' && {
             driverPayoutSlabs: form.driverPayoutSlabs
@@ -461,6 +464,22 @@ const AppVersionSettings = () => {
                 />
                 <p className="text-xs text-gray-600 mt-1">
                   Shown only in the customer app home page, below the search bar. Upload an animated GIF. Recommended width 1200 px.
+                </p>
+              </div>
+
+              <div>
+                <label className="block text-sm font-semibold text-gray-800 mb-2">
+                  WhatsApp Welcome Message
+                </label>
+                <textarea
+                  value={form.whatsappWelcomeMessage}
+                  onChange={(e) => handleChange('whatsappWelcomeMessage', e.target.value)}
+                  rows={3}
+                  placeholder="Welcome to GMKart! 🛒 Tap below to browse products."
+                  className="w-full px-3 py-2 border border-gold-300 rounded-lg focus:ring-2 focus:ring-gold-400 focus:border-transparent"
+                />
+                <p className="text-xs text-gray-600 mt-1">
+                  First message a WhatsApp customer sees when they say hi / "start". A "View Catalog" button is shown below it automatically. Leave blank to use the built-in default.
                 </p>
               </div>
             </Card>
