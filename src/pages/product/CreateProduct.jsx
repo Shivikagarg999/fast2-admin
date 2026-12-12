@@ -56,8 +56,6 @@ const ProductCreate = () => {
     variants: []
   });
 
-  const [pincodeInput, setPincodeInput] = useState('');
-  const [pincodeError, setPincodeError] = useState('');
 
   const commonVariantTypes = [
     { name: 'Color', options: ['Red', 'Blue', 'Green', 'Black', 'White', 'Yellow'] },
@@ -309,52 +307,6 @@ const ProductCreate = () => {
           options: variant.options.map(opt => ({ value: opt, price: '', quantity: '', sku: '' }))
         }]
       }));
-    }
-  };
-
-  const validatePincode = (pincode) => {
-    const pincodeRegex = /^[1-9][0-9]{5}$/;
-    return pincodeRegex.test(pincode);
-  };
-
-  const addPincode = () => {
-    const trimmedPincode = pincodeInput.trim();
-
-    if (!trimmedPincode) {
-      setPincodeError('Please enter a pincode');
-      return;
-    }
-
-    if (!validatePincode(trimmedPincode)) {
-      setPincodeError('Invalid pincode format. Must be 6 digits.');
-      return;
-    }
-
-    if (formData.serviceablePincodes.includes(trimmedPincode)) {
-      setPincodeError('Pincode already added');
-      return;
-    }
-
-    setFormData(prev => ({
-      ...prev,
-      serviceablePincodes: [...prev.serviceablePincodes, trimmedPincode]
-    }));
-
-    setPincodeInput('');
-    setPincodeError('');
-  };
-
-  const removePincode = (pincodeToRemove) => {
-    setFormData(prev => ({
-      ...prev,
-      serviceablePincodes: prev.serviceablePincodes.filter(p => p !== pincodeToRemove)
-    }));
-  };
-
-  const handlePincodeKeyPress = (e) => {
-    if (e.key === 'Enter') {
-      e.preventDefault();
-      addPincode();
     }
   };
 
@@ -1195,75 +1147,6 @@ const ProductCreate = () => {
                       focus:outline-none focus:ring-2 focus:ring-gold-400"
                     placeholder="0.00"
                   />
-                </div>
-
-                <div className="md:col-span-3">
-                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-                    Serviceable Pincodes
-                  </label>
-
-                  {/* Pincode Input */}
-                  <div className="flex gap-2 mb-3">
-                    <div className="flex-1">
-                      <input
-                        type="text"
-                        value={pincodeInput}
-                        onChange={(e) => {
-                          setPincodeInput(e.target.value);
-                          setPincodeError('');
-                        }}
-                        onKeyPress={handlePincodeKeyPress}
-                        className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md 
-                          bg-white dark:bg-gray-700 text-gray-900 dark:text-white
-                          focus:outline-none focus:ring-2 focus:ring-gold-400"
-                        placeholder="Enter 6-digit pincode (e.g., 110001)"
-                        maxLength="6"
-                      />
-                      {pincodeError && (
-                        <p className="text-red-500 text-sm mt-1">{pincodeError}</p>
-                      )}
-                    </div>
-                    <Button variant="primary" size="md" type="button" onClick={addPincode}>
-                      <FiPlus className="mr-1" /> Add Pincode
-                    </Button>
-                  </div>
-
-                  {/* Pincode Tags Display */}
-                  {formData.serviceablePincodes.length > 0 ? (
-                    <div className="border border-gray-300 dark:border-gray-600 rounded-md p-3 
-                      bg-gray-50 dark:bg-gray-700/50 min-h-[60px]">
-                      <div className="flex flex-wrap gap-2">
-                        {formData.serviceablePincodes.map((pincode, index) => (
-                          <span
-                            key={index}
-                            className="inline-flex items-center px-3 py-1 rounded-full text-sm 
-                              bg-gold-100 dark:bg-blue-900 text-gold-800 dark:text-blue-200
-                              border border-blue-300 dark:border-blue-700"
-                          >
-                            <FiMapPin className="mr-1" size={14} />
-                            {pincode}
-                            <button
-                              type="button"
-                              onClick={() => removePincode(pincode)}
-                              className="ml-2 text-gold-700 dark:text-blue-300 hover:text-gold-900 
-                                dark:hover:text-blue-100"
-                            >
-                              <FiX size={16} />
-                            </button>
-                          </span>
-                        ))}
-                      </div>
-                      <p className="text-xs text-gray-500 dark:text-gray-400 mt-2">
-                        {formData.serviceablePincodes.length} pincode{formData.serviceablePincodes.length !== 1 ? 's' : ''} added
-                      </p>
-                    </div>
-                  ) : (
-                    <div className="border border-dashed border-gray-300 dark:border-gray-600 rounded-md p-4 
-                      text-center text-gray-500 dark:text-gray-400">
-                      <FiMapPin className="mx-auto mb-2" size={24} />
-                      <p className="text-sm">No pincodes added yet. Add pincodes where this product can be delivered.</p>
-                    </div>
-                  )}
                 </div>
               </div>
             </div>

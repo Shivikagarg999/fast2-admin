@@ -111,8 +111,6 @@ const ProductsPage = () => {
   const [scratchGiftFetching, setScratchGiftFetching] = useState(false);
   const [scratchGiftCurrent, setScratchGiftCurrent] = useState(null);
 
-  const [newPincode, setNewPincode] = useState("");
-  const [newServiceablePincode, setNewServiceablePincode] = useState("");
   const [imageFile, setImageFile] = useState(null);
   // Existing images on the product being edited, plus per-image edit state
   const [existingImages, setExistingImages] = useState([]);
@@ -425,8 +423,6 @@ const ProductsPage = () => {
     setPrimaryImageId(null);
     setNewImages([]);
     setVideoFile(null);
-    setNewPincode("");
-    setNewServiceablePincode("");
   };
 
   // weight is stored literally in whatever unit weightUnit says — no grams normalization.
@@ -688,30 +684,6 @@ const ProductsPage = () => {
         ],
       }));
     }
-  };
-
-  const addPincode = (type) => {
-    const pincode = type === "available" ? newPincode : newServiceablePincode;
-    const field =
-      type === "available" ? "availablePincodes" : "serviceablePincodes";
-
-    if (pincode && !formData[field].includes(pincode)) {
-      setFormData((prev) => ({
-        ...prev,
-        [field]: [...prev[field], pincode],
-      }));
-      if (type === "available") setNewPincode("");
-      else setNewServiceablePincode("");
-    }
-  };
-
-  const removePincode = (pincode, type) => {
-    const field =
-      type === "available" ? "availablePincodes" : "serviceablePincodes";
-    setFormData((prev) => ({
-      ...prev,
-      [field]: prev[field].filter((p) => p !== pincode),
-    }));
   };
 
   const handleSubmit = async (e) => {
@@ -3742,157 +3714,6 @@ const ProductsPage = () => {
                         />
                       </div>
                     </div>
-
-                    {/* Available Pincodes */}
-                    <div style={{ marginTop: "16px" }}>
-                      <label
-                        style={{
-                          display: "block",
-                          fontSize: "14px",
-                          fontWeight: "500",
-                          color: "#374151",
-                          marginBottom: "8px",
-                        }}
-                        className="dark:text-gray-300"
-                      >
-                        Available Pincodes
-                      </label>
-                      <div
-                        style={{
-                          display: "flex",
-                          gap: "8px",
-                          marginBottom: "8px",
-                        }}
-                      >
-                        <input
-                          type="text"
-                          value={newPincode}
-                          onChange={(e) => setNewPincode(e.target.value)}
-                          placeholder="Enter pincode"
-                          style={{
-                            flex: 1,
-                            padding: "8px 12px",
-                            border: "1px solid #d1d5db",
-                            borderRadius: "6px",
-                            backgroundColor: "#ffffff",
-                            color: "#111827",
-                          }}
-                          className="dark:bg-gray-700 dark:text-white dark:border-gray-600"
-                        />
-                        <Button variant="primary" size="md" type="button" onClick={() => addPincode("available")}>
-                          Add
-                        </Button>
-                      </div>
-                      <div
-                        style={{
-                          display: "flex",
-                          flexWrap: "wrap",
-                          gap: "8px",
-                        }}
-                      >
-                        {formData.availablePincodes.map((pin, idx) => (
-                          <span
-                            key={idx}
-                            style={{
-                              display: "flex",
-                              alignItems: "center",
-                              gap: "4px",
-                              padding: "4px 8px",
-                              backgroundColor: "#e0f2fe",
-                              color: "#0369a1",
-                              borderRadius: "6px",
-                              fontSize: "14px",
-                            }}
-                          >
-                            {pin}
-                            <button
-                              type="button"
-                              onClick={() => removePincode(pin, "available")}
-                              style={{ color: "#0369a1", fontWeight: "bold" }}
-                            >
-                              ×
-                            </button>
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Serviceable Pincodes */}
-                  <div
-                    style={{
-                      borderBottom: "1px solid #e5e7eb",
-                      paddingBottom: "24px",
-                    }}
-                    className="dark:border-gray-700"
-                  >
-                    <h3
-                      style={{
-                        fontSize: "18px",
-                        fontWeight: "500",
-                        color: "#111827",
-                        marginBottom: "16px",
-                      }}
-                      className="dark:text-white"
-                    >
-                      Serviceable Pincodes
-                    </h3>
-                    <div
-                      style={{
-                        display: "flex",
-                        gap: "8px",
-                        marginBottom: "8px",
-                      }}
-                    >
-                      <input
-                        type="text"
-                        value={newServiceablePincode}
-                        onChange={(e) =>
-                          setNewServiceablePincode(e.target.value)
-                        }
-                        placeholder="Enter serviceable pincode"
-                        style={{
-                          flex: 1,
-                          padding: "8px 12px",
-                          border: "1px solid #d1d5db",
-                          borderRadius: "6px",
-                          backgroundColor: "#ffffff",
-                          color: "#111827",
-                        }}
-                        className="dark:bg-gray-700 dark:text-white dark:border-gray-600"
-                      />
-                      <Button variant="primary" size="md" type="button" onClick={() => addPincode("serviceable")}>
-                        Add
-                      </Button>
-                    </div>
-                    <div
-                      style={{ display: "flex", flexWrap: "wrap", gap: "8px" }}
-                    >
-                      {formData.serviceablePincodes.map((pin, idx) => (
-                        <span
-                          key={idx}
-                          style={{
-                            display: "flex",
-                            alignItems: "center",
-                            gap: "4px",
-                            padding: "4px 8px",
-                            backgroundColor: "#dcfce7",
-                            color: "#16a34a",
-                            borderRadius: "6px",
-                            fontSize: "14px",
-                          }}
-                        >
-                          {pin}
-                          <button
-                            type="button"
-                            onClick={() => removePincode(pin, "serviceable")}
-                            style={{ color: "#16a34a", fontWeight: "bold" }}
-                          >
-                            ×
-                          </button>
-                        </span>
-                      ))}
-                    </div>
                   </div>
 
                   {/* Images */}
@@ -5854,101 +5675,8 @@ const ProductsPage = () => {
                           </p>
                         </div>
                       </div>
-
-                      {selectedProduct.delivery.availablePincodes &&
-                        selectedProduct.delivery.availablePincodes.length >
-                        0 && (
-                          <div style={{ marginTop: "16px" }}>
-                            <span
-                              style={{
-                                fontSize: "13px",
-                                color: "#6b7280",
-                                display: "block",
-                                marginBottom: "8px",
-                              }}
-                              className="dark:text-gray-400"
-                            >
-                              Available Pincodes:
-                            </span>
-                            <div
-                              style={{
-                                display: "flex",
-                                flexWrap: "wrap",
-                                gap: "6px",
-                              }}
-                            >
-                              {selectedProduct.delivery.availablePincodes.map(
-                                (pin, idx) => (
-                                  <span
-                                    key={idx}
-                                    style={{
-                                      padding: "4px 10px",
-                                      backgroundColor: "#e0f2fe",
-                                      color: "#0369a1",
-                                      borderRadius: "6px",
-                                      fontSize: "13px",
-                                      fontWeight: "500",
-                                    }}
-                                  >
-                                    {pin}
-                                  </span>
-                                )
-                              )}
-                            </div>
-                          </div>
-                        )}
                     </div>
                   )}
-
-                  {/* Serviceable Pincodes */}
-                  {selectedProduct.serviceablePincodes &&
-                    selectedProduct.serviceablePincodes.length > 0 && (
-                      <div
-                        style={{
-                          backgroundColor: "#f9fafb",
-                          padding: "20px",
-                          borderRadius: "12px",
-                        }}
-                        className="dark:bg-gray-900"
-                      >
-                        <h4
-                          style={{
-                            fontSize: "16px",
-                            fontWeight: "600",
-                            color: "#111827",
-                            marginBottom: "12px",
-                          }}
-                          className="dark:text-white"
-                        >
-                          Serviceable Pincodes
-                        </h4>
-                        <div
-                          style={{
-                            display: "flex",
-                            flexWrap: "wrap",
-                            gap: "6px",
-                          }}
-                        >
-                          {selectedProduct.serviceablePincodes.map(
-                            (pin, idx) => (
-                              <span
-                                key={idx}
-                                style={{
-                                  padding: "4px 10px",
-                                  backgroundColor: "#dcfce7",
-                                  color: "#16a34a",
-                                  borderRadius: "6px",
-                                  fontSize: "13px",
-                                  fontWeight: "500",
-                                }}
-                              >
-                                {pin}
-                              </span>
-                            )
-                          )}
-                        </div>
-                      </div>
-                    )}
 
                   {/* Product Variants */}
                   {selectedProduct.variants &&
