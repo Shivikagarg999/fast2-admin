@@ -38,6 +38,25 @@ import {
 } from "react-icons/fi";
 
 const Sidebar = ({ isOpen, onClose, isCollapsed }) => {
+  // Pending weekly settlements, shown as a count next to "Weekly Settlements".
+  const [payoutsDueCount, setPayoutsDueCount] = useState(0);
+  useEffect(() => {
+    const load = async () => {
+      try {
+        const token = localStorage.getItem("adminToken") || localStorage.getItem("token");
+        const res = await fetch(
+          `${(import.meta.env.DEV ? import.meta.env.VITE_BASE_URL : null) || "https://admin.gmkart.com/proxy"}/api/admin/settlements?status=pending&limit=1`,
+          { headers: { Authorization: `Bearer ${token}` } }
+        );
+        if (!res.ok) return;
+        const data = await res.json();
+        setPayoutsDueCount((data.pending?.seller?.count || 0) + (data.pending?.driver?.count || 0));
+      } catch (_) { /* badge is optional */ }
+    };
+    load();
+    const t = setInterval(load, 120000);
+    return () => clearInterval(t);
+  }, []);
   const location = useLocation();
   const navigate = useNavigate();
   const pathname = location.pathname;
@@ -253,6 +272,12 @@ const Sidebar = ({ isOpen, onClose, isCollapsed }) => {
       name: "Finance",
       icon: <FiDollarSign className="w-3.5 h-3.5" />,
       items: [
+        {
+          name: "Weekly Settlements",
+          path: "/admin/payouts/weekly",
+          icon: <FiDollarSign className="w-4 h-4" />,
+          permission: PERMISSIONS.SELLERS_VIEW,
+        },
         {
           name: "Promotor Payouts",
           path: "/admin/payouts/promotors",
@@ -543,6 +568,11 @@ const Sidebar = ({ isOpen, onClose, isCollapsed }) => {
                               {item.icon}
                             </span>
                             {!isCollapsed && <span className="truncate">{item.name}</span>}
+                            {item.path === "/admin/payouts/weekly" && payoutsDueCount > 0 && (
+                              <span className={`${isCollapsed ? "absolute ml-6 -mt-6" : "ml-auto"} min-w-[18px] h-[18px] px-1 rounded-full bg-rose-500 text-white text-[10px] font-bold flex items-center justify-center`}>
+                                {payoutsDueCount}
+                              </span>
+                            )}
                           </Link>
                         );
                       })}

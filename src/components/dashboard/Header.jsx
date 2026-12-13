@@ -16,6 +16,7 @@ import {
   FiShoppingCart,
   FiPackage,
   FiRefreshCw,
+  FiDollarSign,
 } from "react-icons/fi";
 import { motion, AnimatePresence } from "framer-motion";
 
@@ -34,6 +35,8 @@ export default function Header({
   });
 
   const [freshOrders, setFreshOrders] = useState([]);
+  // Weekly seller/driver settlements waiting to be paid (pinned in the bell).
+  const [payoutsDue, setPayoutsDue] = useState({ count: 0, amount: 0 });
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
@@ -55,9 +58,32 @@ export default function Header({
     }
 
     fetchFreshOrders();
-    const interval = setInterval(fetchFreshOrders, 120000);
+    fetchPayoutsDue();
+    const interval = setInterval(() => {
+      fetchFreshOrders();
+      fetchPayoutsDue();
+    }, 120000);
     return () => clearInterval(interval);
   }, []);
+
+  const fetchPayoutsDue = async () => {
+    try {
+      const token = localStorage.getItem("adminToken") || localStorage.getItem("token");
+      const response = await fetch(
+        `${(import.meta.env.DEV ? import.meta.env.VITE_BASE_URL : null) || "https://admin.gmkart.com/proxy"}/api/admin/settlements?status=pending&limit=1`,
+        { headers: { Authorization: `Bearer ${token}` } }
+      );
+      if (!response.ok) return;
+      const data = await response.json();
+      const p = data.pending || {};
+      setPayoutsDue({
+        count: (p.seller?.count || 0) + (p.driver?.count || 0),
+        amount: (p.seller?.amount || 0) + (p.driver?.amount || 0),
+      });
+    } catch (err) {
+      console.error("Error fetching payouts due:", err);
+    }
+  };
 
   const fetchFreshOrders = async () => {
     try {
@@ -170,7 +196,7 @@ export default function Header({
     setFreshOrders((prev) => prev.map((order) => ({ ...order, read: true })));
   };
 
-  const unreadCount = freshOrders.filter((order) => !order.read).length;
+  const unreadCount = freshOrders.filter((order) => !order.read).length + (payoutsDue.count > 0 ? 1 : 0);
 
   const getIconForType = (type) => {
     switch (type) {
@@ -332,6 +358,25 @@ export default function Header({
                     )}
                   </div>
                 </div>
+
+                {payoutsDue.count > 0 && (
+                  <a
+                    href="/admin/payouts/weekly"
+                    className="block px-4 py-3 border-b border-teal-900/10 dark:border-white/10 border-l-4 border-l-amber-500 bg-amber-50/70 dark:bg-amber-900/20 hover:bg-amber-100/70 dark:hover:bg-amber-900/30 transition-colors"
+                  >
+                    <div className="flex items-start gap-3">
+                      <FiDollarSign className="text-amber-600 mt-0.5 shrink-0" />
+                      <div className="flex-1 min-w-0">
+                        <p className="text-xs font-semibold text-slate-900 dark:text-white">
+                          Weekly payouts due: {payoutsDue.count}
+                        </p>
+                        <p className="text-[11px] text-slate-600 dark:text-slate-300 mt-0.5">
+                          ₹{payoutsDue.amount.toLocaleString("en-IN", { maximumFractionDigits: 2 })} to sellers & drivers — tap to pay
+                        </p>
+                      </div>
+                    </div>
+                  </a>
+                )}
 
                 <div className="max-h-96 overflow-y-auto divide-y divide-slate-100 dark:divide-white/5">
                   {loading ? (

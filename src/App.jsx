@@ -34,6 +34,7 @@ import RoleManagement from "./pages/roles/RoleManagement";
 import RoleForm from "./pages/roles/RoleForm";
 import PromotorPayouts from "./pages/payouts/PromotorPayouts";
 import SellerPayouts from "./pages/payouts/SellerPayouts";
+import WeeklySettlements from "./pages/payouts/WeeklySettlements";
 import OnlinePay from "./pages/online-pay/OnlinePay";
 import DriverPayouts from "./pages/payouts/DriverPayout";
 import PopupManagement from "./pages/popup/PopupManagement";
@@ -352,6 +353,14 @@ function App() {
             element={
               <ProtectedRoute requiredPermission={PERMISSIONS.PROMOTORS_VIEW}>
                 <PromotorPayouts />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/admin/payouts/weekly"
+            element={
+              <ProtectedRoute requiredPermission={PERMISSIONS.SELLERS_VIEW}>
+                <WeeklySettlements />
               </ProtectedRoute>
             }
           />
