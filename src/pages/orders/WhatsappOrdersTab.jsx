@@ -2,11 +2,14 @@ import { useEffect, useState, useCallback } from "react";
 import { FiMessageCircle, FiEye, FiX, FiUser, FiMapPin, FiShoppingBag, FiCreditCard } from "react-icons/fi";
 import Button from "../../components/common/Button";
 import Loader from "../../components/ui/Loader";
+import OrderFilterPanel from "./OrderFilterPanel";
 
 const BASE_URL = `${(import.meta.env.DEV ? import.meta.env.VITE_BASE_URL : null) || 'https://admin.gmkart.com/proxy'}/api`;
 
 const STATUS_BADGES = {
   awaiting_pincode: { label: "Checking pincode", color: "bg-purple-100 text-purple-800" },
+  awaiting_name: { label: "Collecting name", color: "bg-orange-100 text-orange-800" },
+  awaiting_location: { label: "Asking location", color: "bg-orange-100 text-orange-800" },
   awaiting_address: { label: "Collecting address", color: "bg-orange-100 text-orange-800" },
   awaiting_payment_method: { label: "Awaiting payment choice", color: "bg-yellow-100 text-yellow-800" },
   awaiting_coupon: { label: "Entering coupon", color: "bg-pink-100 text-pink-800" },
@@ -57,6 +60,23 @@ const DetailSection = ({ title, icon, children }) => (
   </section>
 );
 
+const EMPTY_WA_FILTERS = {
+  search: "",
+  paymentMethod: "",
+  startDate: "",
+  endDate: "",
+  minAmount: "",
+  maxAmount: "",
+  pincode: "",
+  city: "",
+  coupon: "",
+  linked: "",
+  address: "",
+  freeDelivery: "",
+  sortBy: "createdAt",
+  sortOrder: "desc"
+};
+
 const WhatsappOrdersTab = () => {
   const [orders, setOrders] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -65,6 +85,7 @@ const WhatsappOrdersTab = () => {
   const [totalPages, setTotalPages] = useState(1);
   const [totalOrders, setTotalOrders] = useState(0);
   const [selectedOrder, setSelectedOrder] = useState(null);
+  const [filters, setFilters] = useState(EMPTY_WA_FILTERS);
 
   const getHeaders = () => ({
     Authorization: `Bearer ${localStorage.getItem('adminToken') || localStorage.getItem('token') || ''}`,
@@ -79,6 +100,9 @@ const WhatsappOrdersTab = () => {
         limit: 10,
         ...(statusFilter !== "all" && { status: statusFilter })
       });
+      Object.entries(filters).forEach(([key, value]) => {
+        if (value !== "" && value != null) params.append(key, String(value).trim());
+      });
       const res = await fetch(`${BASE_URL}/admin/whatsapp/orders?${params.toString()}`, { headers: getHeaders() });
       const data = await res.json();
       setOrders(data.orders || []);
@@ -89,17 +113,25 @@ const WhatsappOrdersTab = () => {
     } finally {
       setLoading(false);
     }
-  }, [currentPage, statusFilter]);
+  }, [currentPage, statusFilter, filters]);
 
   useEffect(() => {
-    fetchOrders();
+    // wait for typing to settle before querying
+    const t = setTimeout(() => fetchOrders(), 350);
+    return () => clearTimeout(t);
   }, [fetchOrders]);
 
   const statusOptions = [
     { value: "all", label: "All Status" },
+    { value: "in_progress", label: "▸ In progress (all steps)" },
+    { value: "confirmed", label: "▸ Confirmed (paid + COD)" },
+    { value: "dropped", label: "▸ Dropped (cancelled / expired / not deliverable)" },
     { value: "awaiting_pincode", label: "Checking pincode" },
+    { value: "awaiting_name", label: "Collecting name" },
     { value: "awaiting_address", label: "Collecting address" },
+    { value: "awaiting_location", label: "Asking location" },
     { value: "awaiting_payment_method", label: "Awaiting payment choice" },
+    { value: "awaiting_coupon", label: "Entering coupon" },
     { value: "pending", label: "Payment link sent" },
     { value: "paid", label: "Paid (Online)" },
     { value: "cod_confirmed", label: "Confirmed (COD)" },
@@ -110,6 +142,38 @@ const WhatsappOrdersTab = () => {
 
   return (
     <div>
+      <OrderFilterPanel
+        values={filters}
+        defaults={EMPTY_WA_FILTERS}
+        onChange={(next) => { setFilters(next); setCurrentPage(1); }}
+        onClear={() => { setFilters({ ...EMPTY_WA_FILTERS }); setStatusFilter("all"); setCurrentPage(1); }}
+        summary={`${totalOrders} WhatsApp orders`}
+        fields={[
+          { key: "search", label: "Search", type: "text", placeholder: "Name, phone, address" },
+          { key: "paymentMethod", label: "Payment", type: "select", options: [
+            { value: "", label: "All" }, { value: "online", label: "Paid online" }, { value: "cod", label: "Cash on Delivery" },
+            { value: "link_sent", label: "Link sent, not paid" }] },
+          { key: "startDate", label: "From date", type: "date" },
+          { key: "endDate", label: "To date", type: "date" },
+          { key: "minAmount", label: "Min amount (₹)", type: "number", placeholder: "0" },
+          { key: "maxAmount", label: "Max amount (₹)", type: "number", placeholder: "Any" },
+          { key: "pincode", label: "Pincode", type: "text", placeholder: "e.g. 474011" },
+          { key: "city", label: "City", type: "text", placeholder: "e.g. Gwalior" },
+          { key: "coupon", label: "Coupon", type: "select", options: [
+            { value: "", label: "All" }, { value: "yes", label: "Coupon used" }, { value: "no", label: "No coupon" }] },
+          { key: "linked", label: "Linked order", type: "select", options: [
+            { value: "", label: "All" }, { value: "yes", label: "Order created" }, { value: "no", label: "No order yet" }] },
+          { key: "address", label: "Address", type: "select", options: [
+            { value: "", label: "All" }, { value: "yes", label: "Address collected" }, { value: "no", label: "No address yet" }] },
+          { key: "freeDelivery", label: "Delivery charge", type: "select", options: [
+            { value: "", label: "All" }, { value: "yes", label: "Free delivery" }, { value: "no", label: "Paid delivery" }] },
+          { key: "sortBy", label: "Sort by", type: "select", options: [
+            { value: "createdAt", label: "Created" }, { value: "updatedAt", label: "Last activity" },
+            { value: "finalAmount", label: "Amount" }] },
+          { key: "sortOrder", label: "Order", type: "select", options: [
+            { value: "desc", label: "Newest / highest first" }, { value: "asc", label: "Oldest / lowest first" }] }
+        ]}
+      />
       <div className="mb-6 flex justify-end">
         <select
           value={statusFilter}

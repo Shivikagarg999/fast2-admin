@@ -15,6 +15,7 @@ import {
 import usePermissions from "../../hooks/usePermissions";
 import { PERMISSIONS } from "../../config/permissions";
 import WhatsappOrdersTab from "./WhatsappOrdersTab";
+import OrderFilterPanel from "./OrderFilterPanel";
 import PageHeader from "../../components/ui/PageHeader";
 import Badge from "../../components/ui/Badge";
 import Loader from "../../components/ui/Loader";
@@ -43,6 +44,32 @@ const CouponTag = ({ coupon }) => {
     );
 };
 
+const EMPTY_ORDER_FILTERS = {
+    paymentMethod: "",
+    paymentStatus: "",
+    source: "",
+    driver: "",
+    seller: "",
+    dateField: "createdAt",
+    startDate: "",
+    endDate: "",
+    minAmount: "",
+    maxAmount: "",
+    pincode: "",
+    city: "",
+    coupon: "",
+    wallet: "",
+    freeDelivery: "",
+    refundStatus: "",
+    sortBy: "createdAt",
+    sortOrder: "desc"
+};
+
+const adminHeaders = () => {
+    const token = localStorage.getItem('adminToken') || localStorage.getItem('token');
+    return token ? { Authorization: `Bearer ${token}` } : {};
+};
+
 const OrdersPage = () => {
     const { hasPermission } = usePermissions();
     const location = useLocation();
@@ -62,16 +89,55 @@ const OrdersPage = () => {
     const [selectedIds, setSelectedIds] = useState(new Set());
     const [bulkDeleting, setBulkDeleting] = useState(false);
     const [activeTab, setActiveTab] = useState("orders");
+    const [filters, setFilters] = useState(EMPTY_ORDER_FILTERS);
+    const [sellers, setSellers] = useState([]);
+    const [totalAmount, setTotalAmount] = useState(0);
 
     const ordersPerPage = 10;
 
     useEffect(() => {
-        fetchOrders();
-    }, [currentPage, statusFilter]);
+        // small delay so typing in pincode/amount boxes doesn't fire a request per key
+        const t = setTimeout(() => fetchOrders(), 350);
+        return () => clearTimeout(t);
+    }, [currentPage, statusFilter, filters]);
 
     useEffect(() => {
         fetchDrivers();
+        fetchSellers();
     }, []);
+
+    const fetchSellers = async () => {
+        try {
+            const response = await fetch(`${BASE_URL}/api/admin/seller/sellers?limit=1000`, { headers: adminHeaders() });
+            if (!response.ok) return;
+            const data = await response.json();
+            setSellers(data.data?.sellers || data.sellers || data.data || []);
+        } catch (err) {
+            console.error("Error fetching sellers:", err);
+        }
+    };
+
+    const buildFilterParams = () => {
+        const params = new URLSearchParams();
+        if (statusFilter !== "all") params.append("status", statusFilter);
+        if (search.trim()) params.append("search", search.trim());
+        Object.entries(filters).forEach(([key, value]) => {
+            if (value !== "" && value !== null && value !== undefined) params.append(key, value);
+        });
+        return params;
+    };
+
+    const updateFilters = (next) => {
+        setFilters(next);
+        setCurrentPage(1);
+    };
+
+    const clearAllFilters = () => {
+        setFilters({ ...EMPTY_ORDER_FILTERS }); // new object so the list always refetches
+        setStatusFilter("all");
+        setSearch("");
+        setCurrentPage(1);
+    };
 
     useEffect(() => {
         setSelectedIds(new Set());
@@ -80,20 +146,18 @@ const OrdersPage = () => {
     const fetchOrders = async () => {
         try {
             setLoading(true);
-            const params = new URLSearchParams({
-                page: currentPage,
-                limit: ordersPerPage,
-                ...(statusFilter !== "all" && { status: statusFilter }),
-                ...(search && { search: search })
-            });
+            const params = buildFilterParams();
+            params.append("page", currentPage);
+            params.append("limit", ordersPerPage);
 
-            const response = await fetch(`${(import.meta.env.DEV ? import.meta.env.VITE_BASE_URL : null) || 'https://admin.gmkart.com/proxy'}/api/admin/orders/getall?${params.toString()}`);
+            const response = await fetch(`${BASE_URL}/api/admin/orders/getall?${params.toString()}`, { headers: adminHeaders() });
             if (!response.ok) throw new Error('Failed to fetch orders');
             const data = await response.json();
 
             setOrders(data.orders || []);
             setTotalPages(data.totalPages || 1);
             setTotalOrders(data.total || 0);
+            setTotalAmount(data.totalAmount || 0);
             setLoading(false);
         } catch (err) {
             console.error("Error fetching orders:", err);
@@ -331,12 +395,9 @@ const OrdersPage = () => {
 
     const downloadCSV = async () => {
         try {
-            const params = new URLSearchParams();
-            if (statusFilter !== "all") {
-                params.append('status', statusFilter);
-            }
+            const params = buildFilterParams();
 
-            const response = await fetch(`${(import.meta.env.DEV ? import.meta.env.VITE_BASE_URL : null) || 'https://admin.gmkart.com/proxy'}/api/admin/orders/download/csv?${params.toString()}`);
+            const response = await fetch(`${BASE_URL}/api/admin/orders/download/csv?${params.toString()}`, { headers: adminHeaders() });
             
             if (!response.ok) {
                 const errorData = await response.json();
@@ -438,7 +499,10 @@ const OrdersPage = () => {
     const statusOptions = [
         { value: 'all', label: 'All Status' },
         { value: 'pending', label: 'Pending' },
+        { value: 'confirmed', label: 'Confirmed' },
         { value: 'accepted', label: 'Accepted' },
+        { value: 'pending,confirmed', label: 'Waiting for driver' },
+        { value: 'accepted,picked-up', label: 'Out for delivery (active)' },
         { value: 'picked-up', label: 'Picked Up' },
         { value: 'delivered', label: 'Delivered' },
         { value: 'cancelled', label: 'Cancelled' }
@@ -570,6 +634,51 @@ const OrdersPage = () => {
                     </div>
                 </div>
 
+                <OrderFilterPanel
+                    values={filters}
+                    defaults={EMPTY_ORDER_FILTERS}
+                    onChange={updateFilters}
+                    onClear={clearAllFilters}
+                    summary={`${totalOrders} orders · ₹${Number(totalAmount || 0).toLocaleString('en-IN')}`}
+                    fields={[
+                        { key: "paymentMethod", label: "Payment method", type: "select", options: [
+                            { value: "", label: "All" }, { value: "cod", label: "Cash on Delivery" }, { value: "online", label: "Online" }] },
+                        { key: "paymentStatus", label: "Payment status", type: "select", options: [
+                            { value: "", label: "All" }, { value: "pending", label: "Pending" }, { value: "paid", label: "Paid" },
+                            { value: "failed", label: "Failed" }, { value: "refunded", label: "Refunded" }] },
+                        { key: "source", label: "Order source", type: "select", options: [
+                            { value: "", label: "All" }, { value: "app", label: "App / Website" }, { value: "whatsapp", label: "WhatsApp" }] },
+                        { key: "driver", label: "Driver", type: "select", options: [
+                            { value: "", label: "All" }, { value: "unassigned", label: "Not assigned" }, { value: "assigned", label: "Any driver assigned" },
+                            ...drivers.map((d) => ({ value: d._id, label: d.personalInfo?.name || d.name || d.personalInfo?.phone || d._id }))] },
+                        { key: "seller", label: "Seller", type: "select", options: [
+                            { value: "", label: "All" },
+                            ...sellers.map((s) => ({ value: s._id, label: s.businessName || s.name || s.email || s._id }))] },
+                        { key: "dateField", label: "Date type", type: "select", options: [
+                            { value: "createdAt", label: "Order placed" }, { value: "deliveredAt", label: "Delivered" }] },
+                        { key: "startDate", label: "From date", type: "date" },
+                        { key: "endDate", label: "To date", type: "date" },
+                        { key: "minAmount", label: "Min amount (₹)", type: "number", placeholder: "0" },
+                        { key: "maxAmount", label: "Max amount (₹)", type: "number", placeholder: "Any" },
+                        { key: "pincode", label: "Pincode", type: "text", placeholder: "e.g. 474011" },
+                        { key: "city", label: "City", type: "text", placeholder: "e.g. Gwalior" },
+                        { key: "coupon", label: "Coupon", type: "select", options: [
+                            { value: "", label: "All" }, { value: "yes", label: "Coupon used" }, { value: "no", label: "No coupon" }] },
+                        { key: "wallet", label: "Wallet", type: "select", options: [
+                            { value: "", label: "All" }, { value: "yes", label: "Wallet used" }, { value: "no", label: "No wallet" }] },
+                        { key: "freeDelivery", label: "Delivery charge", type: "select", options: [
+                            { value: "", label: "All" }, { value: "yes", label: "Free delivery" }, { value: "no", label: "Paid delivery" }] },
+                        { key: "refundStatus", label: "Refund", type: "select", options: [
+                            { value: "", label: "All" }, { value: "pending", label: "Refund pending" }, { value: "processed", label: "Refunded" },
+                            { value: "failed", label: "Refund failed" }] },
+                        { key: "sortBy", label: "Sort by", type: "select", options: [
+                            { value: "createdAt", label: "Order date" }, { value: "deliveredAt", label: "Delivery date" },
+                            { value: "finalAmount", label: "Amount" }, { value: "orderId", label: "Order ID" }] },
+                        { key: "sortOrder", label: "Order", type: "select", options: [
+                            { value: "desc", label: "Newest / highest first" }, { value: "asc", label: "Oldest / lowest first" }] }
+                    ]}
+                />
+
                 {/* Bulk actions toolbar */}
                 {selectedIds.size > 0 && (
                     <div className="mb-4 flex items-center justify-between px-5 py-3 bg-white border border-gray-100 rounded-2xl shadow-sm shadow-black/5">
@@ -648,13 +757,9 @@ const OrdersPage = () => {
                                             <div className="flex flex-col items-center">
                                                 <FiPackage className="w-12 h-12 text-gray-300 mb-2" />
                                                 <span className="text-gray-500">No orders found.</span>
-                                                {(search || statusFilter !== 'all') && (
+                                                {(search || statusFilter !== 'all' || JSON.stringify(filters) !== JSON.stringify(EMPTY_ORDER_FILTERS)) && (
                                                     <button
-                                                        onClick={() => {
-                                                            setSearch("");
-                                                            setStatusFilter("all");
-                                                            setCurrentPage(1);
-                                                        }}
+                                                        onClick={clearAllFilters}
                                                         className="mt-3 bg-black text-white px-4 py-1.5 rounded-full text-sm font-semibold hover:bg-gray-900"
                                                     >
                                                         Clear filters
