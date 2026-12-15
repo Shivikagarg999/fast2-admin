@@ -230,7 +230,7 @@ const OrdersPage = () => {
         try {
             const response = await fetch(`${BASE_URL}/api/admin/orders/bulk-delete`, {
                 method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
+                headers: { 'Content-Type': 'application/json', ...adminHeaders() },
                 body: JSON.stringify({ orderIds: Array.from(selectedIds) }),
             });
             const data = await response.json();
@@ -254,6 +254,7 @@ const OrdersPage = () => {
                 method: 'PUT',
                 headers: {
                     'Content-Type': 'application/json',
+                    ...adminHeaders(),
                 },
                 body: JSON.stringify({ status: newStatus }),
             });

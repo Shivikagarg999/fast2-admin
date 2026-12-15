@@ -91,7 +91,8 @@ export default function Header({
       setError(null);
 
       const response = await fetch(
-        `${(import.meta.env.DEV ? import.meta.env.VITE_BASE_URL : null) || "https://admin.gmkart.com/proxy"}/api/admin/orders/admin/fresh-orders`
+        `${(import.meta.env.DEV ? import.meta.env.VITE_BASE_URL : null) || "https://admin.gmkart.com/proxy"}/api/admin/orders/admin/fresh-orders`,
+        { headers: { Authorization: `Bearer ${localStorage.getItem('adminToken') || localStorage.getItem('token') || ''}` } }
       );
 
       if (!response.ok) {

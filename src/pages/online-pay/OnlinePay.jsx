@@ -61,7 +61,8 @@ const OnlinePay = () => {
             });
 
             const response = await fetch(
-                `${(import.meta.env.DEV ? import.meta.env.VITE_BASE_URL : null) || 'https://admin.gmkart.com/proxy'}/api/admin/orders/getonline?${params}`
+                `${(import.meta.env.DEV ? import.meta.env.VITE_BASE_URL : null) || 'https://admin.gmkart.com/proxy'}/api/admin/orders/getonline?${params}`,
+                { headers: { Authorization: `Bearer ${localStorage.getItem('adminToken') || localStorage.getItem('token') || ''}` } }
             );
 
             if (!response.ok) throw new Error('Failed to fetch online orders');
@@ -99,7 +100,7 @@ const OnlinePay = () => {
                 `${(import.meta.env.DEV ? import.meta.env.VITE_BASE_URL : null) || 'https://admin.gmkart.com/proxy'}/api/admin/orders/${orderId}/status`,
                 {
                     method: 'PUT',
-                    headers: { 'Content-Type': 'application/json' },
+                    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${localStorage.getItem('adminToken') || localStorage.getItem('token') || ''}` },
                     body: JSON.stringify({ status: newStatus }),
                 }
             );

@@ -1,9 +1,14 @@
 const API_BASE_URL = `${(import.meta.env.DEV ? import.meta.env.VITE_BASE_URL : null) || 'https://admin.gmkart.com/proxy'}/api`;
 
+const authHeaders = () => {
+  const token = localStorage.getItem('adminToken') || localStorage.getItem('token');
+  return token ? { Authorization: `Bearer ${token}` } : {};
+};
+
 // Fetch order statistics
 export const fetchOrderStats = async (period = 'month') => {
   try {
-    const response = await fetch(`${API_BASE_URL}/admin/orders/stats?period=${period}`);
+    const response = await fetch(`${API_BASE_URL}/admin/orders/stats?period=${period}`, { headers: authHeaders() });
     if (!response.ok) throw new Error('Failed to fetch order stats');
     return await response.json();
   } catch (error) {
@@ -16,7 +21,7 @@ export const fetchOrderStats = async (period = 'month') => {
 export const fetchAllOrders = async (params = {}) => {
   try {
     const queryParams = new URLSearchParams(params).toString();
-    const response = await fetch(`${API_BASE_URL}/admin/orders/getall?${queryParams}`);
+    const response = await fetch(`${API_BASE_URL}/admin/orders/getall?${queryParams}`, { headers: authHeaders() });
     if (!response.ok) throw new Error('Failed to fetch orders');
     return await response.json();
   } catch (error) {
